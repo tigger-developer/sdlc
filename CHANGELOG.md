@@ -1,10 +1,20 @@
 ---
 title: Changelog
 version: 2
-last-updated: 2026-11-24
+last-updated: 2026-12-04
 ---
 
 # Changelog
+
+## v4.0.34 - 2026-12-04
+
+- Require a verified evidence basis for integration tests at definition and
+  reject speculative simulations of uncertain external behaviour before
+  builder handoff.
+- Keep TDD for justified automated tests while permitting bounded early live
+  observation needed to establish their expected results.
+- Replace the universal new-code coverage floor with project thresholds and
+  risk-based evidence at the smallest set of relevant boundaries.
 
 ## v4.0.33 - 2026-11-24
 

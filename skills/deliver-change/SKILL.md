@@ -133,6 +133,15 @@ do not infer PASS from passing tests, a validator result, a skill load, or a
 summary from the previous agent. If the current package already has an accepted
 recorded PASS, proceed without repeating the audit merely to change its method.
 
+Before writing test code, check the specification's evidence basis for external
+behaviour. Do not build a speculative service harness to make an approved test
+appear executable. If a material contract or expected outcome is unsupported,
+report the conflict and resolve it through the definition amendment and approval
+route; do not silently reclassify or omit an approved AT/RT. Execute an
+authorized bounded early characterization check when the specification makes
+it a prerequisite, subject to its recorded limits. A later product acceptance
+check cannot supply early evidence.
+
 1. Write and execute the complete justified AT/RT package. Only minimal
    execution-enabling scaffolding is permitted under `TESTING.md`; include it in
    audit evidence. Record RED only for the intended observed failure; initially

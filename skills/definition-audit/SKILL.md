@@ -17,6 +17,9 @@ Review the whole package:
 - Every requirement has credible, traced verification. Test definitions specify
   actions and observable expectations at the real product boundary; a CLI is
   tested through CLI invocation. No source-grep substitutes for behaviour.
+  Check the evidence basis and proof limits of external contracts, doubles,
+  and real-system tests. A material unknown that determines design or an
+  expected result cannot be handed to an unattended builder as a guess.
 - For a D fix, verify that the reported failure violates cited, existing
   requirement authority. Reject new AC headings, new product behaviour or
   tests whose expected result depends on an unapproved requirement in the D

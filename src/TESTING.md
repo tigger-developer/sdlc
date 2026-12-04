@@ -1,7 +1,7 @@
 ---
 title: Testing Standards
-version: 6
-last-updated: 2026-10-24
+version: 7
+last-updated: 2026-12-04
 ---
 
 # Testing Standards
@@ -30,6 +30,16 @@ regression test coupled to prose wording.
 
 Map each automated or human check to a described requirement. Give any cited
 requirement or test identifier an adjacent descriptor.
+
+For material integration behaviour, establish the evidence basis during
+definition: what this project owns, which external contract is verified and
+where, and what can only be observed on a real service, host, or device. State
+what each proposed test can and cannot prove. Resolve uncertainty that
+determines the design or a test's expected outcome before treating the
+specification as builder-ready. Use an authorized bounded live check or
+exploratory spike where documentation is insufficient. If that evidence is
+unavailable, record the blocker instead of specifying a guessed simulation or
+silently passing the decision to delivery.
 
 Never reuse a test identifier within its established namespace. A removed,
 abandoned, retired, or superseded test permanently reserves its identifier. For
@@ -67,12 +77,15 @@ Before implementation, select every test type needed to establish the specified
 behaviour. A change may require automated tests (AT), regression tests (RT),
 one-off tests (OT), user tests (UT), or a combination of them.
 
-Only automated tests follow test-driven development. When a meaningful
-automated test (AT or RT) is justified, write or amend it before implementing
-the target production behaviour, observe it fail for the intended reason, implement the smallest
-coherent change, observe it pass, then refactor without losing evidence. When no
-automated test is justified, record the specific reason; urgency,
-difficulty, or inconvenience is insufficient. Review of test design and
+Only automated tests follow test-driven development. Apply it to behaviour
+owned by the project and to verified external contracts when a meaningful
+automated test (AT or RT) is justified. Write or amend that test before
+implementing the target production behaviour, observe it fail for the intended
+reason, implement the smallest coherent change, observe it pass, then refactor
+without losing evidence. When no automated test is justified, record the
+specific reason. An unverified external contract or a boundary that only a
+real system can establish may justify OT/UT instead; urgency, difficulty, or
+inconvenience alone do not. Review of test design and
 traceability does not replace a required failing automated test execution.
 
 Compilation/setup failures do not establish intended RED. Execution-enabling
@@ -143,9 +156,10 @@ Do not introduce it merely to make one test convenient.
 Prefer the project's established framework and helpers. Keep tests deterministic,
 parallel-safe, and independent of execution order.
 
-Exercise unit, integration, and end-to-end boundaries in proportion to the
-change. Production behaviour needs evidence at every layer that carries a
-distinct risk; record why a normally relevant layer is omitted.
+Choose the smallest set of unit, integration, end-to-end, live, and human
+boundaries that establishes each distinct risk. Do not duplicate assertions
+across layers merely to fill a test pyramid. Record why a normally relevant
+boundary is omitted, and state what remains unverified.
 
 ## Structure and naming
 
@@ -178,14 +192,23 @@ occurred.
 ### External services and human evidence
 
 Test deterministic behaviour owned by the project with automated regression
-tests where that evidence is meaningful. A fake or stub for a third-party
-service must implement only the relevant part of a published, versioned, or
-otherwise verified contract. It proves the project's handling of that contract;
-it does not prove the live service behaves as simulated.
+tests where that evidence is meaningful. An external integration may use a
+small automated contract test only when the relevant contract is verified and
+the test genuinely observes the project's handling of it. A fake or stub for a
+third-party service must implement only the relevant part of a published,
+versioned, or otherwise verified contract. It proves the project's handling
+of that contract; it does not prove the live service behaves as simulated.
 
 Do not invent simulations of undocumented third-party behaviour. Where the
 only credible evidence requires the live service or human judgement, specify a
 bounded one-off or user test instead of manufacturing automation.
+
+For infrastructure code, automate project-owned validation, rendered
+configuration, and command decisions where they are deterministic. Verify
+service activation, provider API semantics, permissions, and fleet outcomes on
+representative real systems when those are the actual risk. A local simulator
+cannot establish those live outcomes. The same ownership boundary applies to
+application integrations.
 
 Run a live third-party check paired with the operator or under explicit
 authorization for the defined one-off test. Before execution, record:
@@ -203,11 +226,12 @@ persistent regression suites and repeatedly triggered automation.
 ## Coverage and quality
 
 Coverage reports locate unexercised code; they do not prove useful assertions.
-Follow the project's threshold. Where none exists, use 80% line coverage for new
-code as a floor and require complete branch evidence for authentication,
-payments, and durable data changes. Prioritize critical paths, state changes,
-error handling, security boundaries, and previously failed behaviour over the
-headline percentage.
+Follow the project's threshold where one exists; the SDLC imposes no universal
+line-coverage percentage. Prioritize critical paths, state changes, error
+handling, security boundaries, and previously failed behaviour. For
+authentication, payments, and durable data changes, exercise relevant success,
+failure, and authorization branches with credible automated or bounded live
+evidence; identify and justify any unverified branch.
 
 Warnings, unexpected stderr, leaked resources, races, and flaky results are
 failures to diagnose. Do not hide them with retries, broad exception handling,
@@ -237,8 +261,13 @@ partial verification result into a claim about the whole system.
 
 ## Document history
 
-This revision separates independent review, author self-audit and delivery-only
-responsibilities. Earlier rules remain in their canonical owners and Git history.
+Version 7 requires an evidence basis for material integrations before builder
+handoff and removes the universal line-coverage floor in favour of risk-based
+verification.
+
+An earlier revision separated independent review, author self-audit and
+delivery-only responsibilities. Earlier rules remain in their canonical owners
+and Git history.
 
 Version 4 centralizes review criteria and delivery orchestration while retaining
 the testing contract and distinguishing independent review from self-audit.

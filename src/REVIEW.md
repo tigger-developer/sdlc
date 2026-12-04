@@ -1,7 +1,7 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 8
-last-updated: 2026-11-22
+version: 9
+last-updated: 2026-12-04
 ---
 
 # Shared review criteria
@@ -57,8 +57,11 @@ contain defects. A requester claim alone does not establish readiness.
 - Definition requires at least one meaningful UT under TESTING.md; a ceremonial
   check of automated results does not satisfy it.
 - Definition reviews requirements, solution design and AT/RT/UT/OT definitions
-  together. Do not demand execution results at that stage. Assess scope,
-  over-engineering and template inflation, not length or aesthetic preferences.
+  together. Do not demand execution of tests planned for delivery at that stage;
+  require a verified basis for material external assumptions that determine
+  their expected results. Reject a speculative simulation as delivery evidence.
+  Assess scope, over-engineering and template inflation, not length or
+  aesthetic preferences.
 - For a D fix, confirm that the observed failure and every expected test result
   trace to existing requirement authority. No new AC heading or product
   requirement belongs in the D ticket. A missing requirement needs a separate
@@ -83,7 +86,9 @@ contain defects. A requester claim alone does not establish readiness.
   copy the whole baseline into the change.
 - Tests must observe the real public boundary. Source greps, declarations,
   phantom helper calls and assertions mirroring implementation are not product
-  evidence. Passing tests alone establish neither coverage nor design fit.
+  evidence. Passing tests alone establish neither coverage nor design fit. Do
+  not require extra layers or a coverage percentage that the project has not
+  adopted merely to inflate the test package.
 - Candidate inputs freeze for review. Changed code, tests, docs or validation
   invalidate the result for those changed inputs. Current affected checks and
   settled evidence are required before reassessment; preserve earlier results as history.

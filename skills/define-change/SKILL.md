@@ -70,6 +70,12 @@ not ready for audit.
 Identify affected documentation in Delivery Handoff. Where neither AT nor RT is justified,
 record why OT/UT evidence suffices for definition review; this permits delivery
 to skip test-code review, not to omit the final delivery-code gate.
+For integration-heavy work, record the ownership and verified contract behind
+each automated test and the limits of its evidence. Resolve material unknown
+service, host, or device behaviour with authorized bounded observation or a
+separate spike before calling the specification builder-ready. If it cannot be
+resolved, retain the blocker and do not invent a service simulation or obtain
+sign-off for an unsupported expected result.
 
 When annotations are present, apply the annotation-review contract in `ISSUES.md`
 before audit or sign-off. Reconcile feedback as a batch, retain unresolved items,

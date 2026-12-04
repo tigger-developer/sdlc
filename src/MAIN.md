@@ -1,7 +1,7 @@
 ---
 title: Lean Software Delivery Standards
-version: 10
-last-updated: 2026-11-22
+version: 11
+last-updated: 2026-12-04
 ---
 
 # Lean Software Delivery Standards
@@ -131,8 +131,9 @@ Normal delivery has two phases and two human gates:
    acceptance criteria, traced test definitions, edge cases, and solution
    design. The `define-change` workflow checks and corrects its own draft, runs
    the `definition-audit` skill in-session, then obtains operator sign-off.
-2. **Deliver:** write and execute the AT/RT package, validate its records and obtain
-   the test-code review. Implement, obtain AT/RT/OT GREEN, then validate and review
+2. **Deliver:** where the approved definition specifies ATs or RTs, write and
+   execute that package, validate its records and obtain the test-code review.
+   Implement, obtain applicable AT/RT/OT GREEN, then validate and review
    delivery-code through the in-session review skills. `deliver-change`
    follows `TESTING.md` and `AUDITS.md`; UTs may await the operator. Update affected
    documentation before the final delivery-code verdict and obtain operator closure.

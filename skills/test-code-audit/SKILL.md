@@ -30,6 +30,9 @@ isolation and applicable testing rules. A CLI test must exercise CLI invocation
 where that is the specified boundary; phantom helper calls and source greps do
 not establish product behaviour. Identify missing implemented tests even if a
 validation sheet claims coverage. Distinguish evidence from declarations.
+For an external double, verify the recorded contract basis and state what its
+passing test cannot prove about the live service. Do not demand a new mock layer
+or additional test boundary merely to increase the test count or coverage.
 
 Do not demand the new production implementation or all-GREEN results at this
 stage. Minimal scaffolding may make tests executable but must not implement the

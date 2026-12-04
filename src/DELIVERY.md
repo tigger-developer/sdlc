@@ -1,7 +1,7 @@
 ---
 title: Delivery Execution and Record Responsibilities
-version: 10
-last-updated: 2026-11-20
+version: 11
+last-updated: 2026-12-04
 ---
 
 # Delivery execution and records
@@ -236,6 +236,14 @@ without inventing a retrospective pre-build gate. Delivery authors follow
 not load delivery orchestration. During automatic-harness suspension the author
 uses SELF-AUDIT, including retrospective definition review, without an external
 attempt or provider context.
+
+Before writing test code, check that any external behaviour behind its expected
+results has the verified basis recorded in the approved specification. An
+unsupported material contract or expected result requires a definition
+amendment and renewed approval, not a speculative test harness or silent
+reclassification of an approved AT/RT. Perform an authorized bounded early
+characterization check when the specification makes it a prerequisite; do not
+treat a later product acceptance check as early evidence.
 
 Before test-code review, the agent may add only the minimum declarations,
 interfaces or placeholder bodies needed to compile and execute the specified ATs and RTs.

@@ -1,10 +1,21 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 47
-last-updated: 2026-11-24
+version: 48
+last-updated: 2026-12-04
 ---
 
 # SDLC Standards: Design Learnings
+
+## Establish integration evidence before building a test harness
+
+Test-first delivery works when the expected result has a credible basis. An
+unverified external service, host, or device can make a large simulated harness
+look rigorous while proving only the simulation's assumptions. Definition must
+separate project-owned behaviour from external contract and live-system
+behaviour, resolve material uncertainty before builder handoff, and choose
+bounded real observation where automation cannot establish the result. Coverage
+percentages and duplicate test layers are poor substitutes for evidence at the
+boundary that carries the risk.
 
 ## Retiring a binary includes its unrelated read-only operations
 

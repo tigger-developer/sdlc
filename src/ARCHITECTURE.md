@@ -103,8 +103,12 @@ For each important design decision, identify appropriate verification:
 - Establish during definition that the proposed tests can observe the required
   behaviour. Identify necessary control of volatile dependencies under CODING.md
   and TESTING.md; do not invent a mock framework or undocumented third-party
-  simulation. Where only live or human evidence is credible, define a bounded
-  OT or UT rather than requiring every check to run offline.
+  simulation. Identify the verified contract behind any proposed double and
+  state what the test would prove. Where only live or human evidence is credible,
+  define a bounded OT or UT rather than requiring every check to run offline.
+  Resolve external behaviour that determines design or expected test outcomes
+  before handing the definition to an unattended builder; record an unresolved
+  blocker when that cannot be established.
 
 ## Delivery and review
 

@@ -258,6 +258,13 @@ suffices; that approved choice skips test-code, not the delivery-code gate.
 A test must earn its place, exercise the relevant boundary, and
 be defined well enough to reproduce. Do not simulate an undocumented third-party
 system or use source-text greps as behavioural evidence.
+For material integration behaviour, identify what the project owns, the source
+of any verified external contract, the evidence each test can establish, and
+what requires a real service, host, device, or human judgement. Resolve unknowns
+that determine design or expected results before signing off a builder-ready
+specification. Use authorized bounded early observation or a separate spike to
+establish external behaviour; if that is unavailable, retain the unresolved
+blocker instead of inventing a fake. Define later product OT/UT separately.
 
 For a dense case group, keep one test ID and shared setup/boundary. Use named
 level-three cases or a compact case/outcome table rather than long Action and
