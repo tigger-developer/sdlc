@@ -26,7 +26,11 @@ Review the whole package:
   ticket. A missing requirement needs separate W definition.
 - Solution design resolves significant responsibilities, interfaces, state,
   failure handling and security decisions sufficiently for another agent to
-  deliver. It fits project architecture without unnecessary machinery.
+  deliver. It fits project architecture without unnecessary machinery. For any
+  proposed new test harness, mock layer or other test architecture, verify the
+  proposed design explains why simpler existing facilities are insufficient.
+  Record an unjustified addition as a blocking finding, not a future builder
+  choice.
 - Check scope expansion, over-engineering and template inflation. Optional
   improvements are not blocking findings. Do not invent requirements.
 - Apply specification schema, title, Synopsis/detail consistency, traceability,

@@ -1,10 +1,19 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 48
-last-updated: 2026-12-04
+version: 49
+last-updated: 2026-12-05
 ---
 
 # SDLC Standards: Design Learnings
+
+## Testing standards need explicit audit verdicts
+
+A test strategy can prohibit speculative harnesses while an audit still passes
+their results unless each review gate checks the actual test architecture.
+Definition examines the planned design, test-code examines the written tests and
+scaffolding, and delivery-code rechecks the full candidate. RED, GREEN and
+validator readiness establish different facts; none justifies an unplanned
+framework or an unverified external simulation.
 
 ## Establish integration evidence before building a test harness
 

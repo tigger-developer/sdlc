@@ -33,6 +33,12 @@ validation sheet claims coverage. Distinguish evidence from declarations.
 For an external double, verify the recorded contract basis and state what its
 passing test cannot prove about the live service. Do not demand a new mock layer
 or additional test boundary merely to increase the test count or coverage.
+Inspect newly added harnesses, helpers and test-only interfaces against the
+approved design for managed work, or the applicable brief or project architecture
+otherwise. Compare them with simpler existing facilities. For managed work, FAIL
+an unplanned test architecture. For every profile, FAIL unjustified test
+architecture or a simulation of unverified external behaviour; intended RED,
+successful execution and validator readiness do not excuse it.
 
 Do not demand the new production implementation or all-GREEN results at this
 stage. Minimal scaffolding may make tests executable but must not implement the
@@ -43,5 +49,6 @@ operator rather than silently changing them.
 Report every blocking finding together with location, evidence and correction.
 Remediate within scope, rerun affected checks and reassess under SELF-AUDIT.
 Record the explicitly internal result in audits.yaml under AUDIT-RECORD.md;
-never create a parallel audit document or claim independence. PASS approves the test package for otherwise-authorized implementation,
-not closure, merge or deployment.
+never create a parallel audit document or claim independence. PASS approves the
+test package for otherwise-authorized implementation, not closure, merge or
+deployment.

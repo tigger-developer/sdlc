@@ -34,6 +34,11 @@ including REVIEW's criteria for recorded hands-off departures.
 Check state ownership, failure handling, concurrency and compatibility where
 relevant. Passing tests do not prove design conformance or adequate coverage.
 Do not use source-grep tests as behavioural evidence.
+Recheck the actual test architecture, including changes since test-code review.
+FAIL unplanned test architecture in managed work, or an unjustified harness, an
+unsupported external simulation, or a double without a verified contract basis
+in any profile, even if the suite is GREEN or a prior test-code audit passed.
+Do not demand an extra harness merely for coverage.
 
 Identify unauthorized scope or unnecessary complexity in the delta without
 reopening approved design choices. A blocking finding needs a concrete defect

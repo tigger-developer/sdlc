@@ -1,7 +1,7 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 9
-last-updated: 2026-12-04
+version: 10
+last-updated: 2026-12-05
 ---
 
 # Shared review criteria
@@ -60,6 +60,11 @@ contain defects. A requester claim alone does not establish readiness.
   together. Do not demand execution of tests planned for delivery at that stage;
   require a verified basis for material external assumptions that determine
   their expected results. Reject a speculative simulation as delivery evidence.
+  A proposed new test framework, browser harness, mock layer, container topology,
+  CI service or test-only production interface must appear in the design with a
+  reason it is needed instead of simpler existing facilities. An unplanned or
+  unjustified addition is a blocking finding, even if its proposed tests trace
+  to requirements.
   Assess scope, over-engineering and template inflation, not length or
   aesthetic preferences.
 - For a D fix, confirm that the observed failure and every expected test result
@@ -71,11 +76,25 @@ contain defects. A requester claim alone does not establish readiness.
   scaffolding may enable execution but must not implement target behaviour.
   Compilation/setup failures do not establish RED. Final product docs and new
   production implementation are not prerequisites at this stage.
+- At test-code review, inspect the actual tests, helpers and scaffolding for
+  newly introduced test architecture. For managed work, require its approved
+  design rationale; for a spike or standalone review, assess the applicable
+  brief or project architecture. Compare it with simpler existing facilities
+  and require a verified contract for any external double. FAIL if managed work
+  adds unplanned test architecture, if any profile adds an unjustified harness or
+  simulates uncertain external behaviour, even when tests show intended RED,
+  pass a validator or execute successfully. A passing double proves only the
+  project's handling of the verified contract it models.
 - Managed delivery-code requires finished, passing checks, including applicable
   lint/vulnerability checks, and current AT/RT/OT GREEN. UTs may remain AMBER.
   No checks run concurrently with the review or become GREEN before finishing.
   Required product docs must be current before this review, including in
   paired/emergency work; retrospective specification consolidation may follow.
+- At delivery-code review, reassess the complete test architecture, including
+  additions or changes since test-code PASS. Unplanned test architecture in
+  managed work, or an unjustified harness, unsupported external simulation or
+  unverified double in any profile, remains a blocking finding even when the
+  full suite is GREEN; an earlier test-code PASS does not waive it.
 - For managed implementation reviews, require the matching validator readiness
   result under `ORG-SCHEMA.md`. A restricted reviewer assesses supplied output;
   the author runs the validator. Definition has no execution-readiness check.

@@ -1,10 +1,16 @@
 ---
 title: Changelog
 version: 2
-last-updated: 2026-12-04
+last-updated: 2026-12-05
 ---
 
 # Changelog
+
+## v4.0.35 - 2026-12-05
+
+- Make definition, test-code and delivery-code reviews fail an unplanned or
+  unjustified test harness or unsupported external simulation, irrespective of
+  validator readiness, intended RED, prior audit PASS or GREEN test results.
 
 ## v4.0.34 - 2026-12-04
 
