@@ -41,6 +41,7 @@ func (plan *installationPlan) applySkillPreferences(config []byte) error {
 		{"emergency-change", selected.Delivery.Build, nil},
 		{"hands-off-spike", selected.Delivery.Build, nil},
 		{"definition-audit", selected.Delivery.Audit, nil},
+		{"project-architecture-audit", selected.Delivery.Audit, nil},
 		{"test-code-audit", selected.Delivery.Audit, nil},
 		{"code-audit", selected.Delivery.Audit, nil},
 	} {

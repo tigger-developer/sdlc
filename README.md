@@ -176,6 +176,11 @@ acceptance criteria, test definitions, and enough solution design for another
 agent to implement it. The definition-audit skill reviews that package.
 The person signs off before standard delivery begins.
 
+For an explicit, read-only review of an established project's Vision and
+Architecture, invoke the [project-architecture-audit
+skill](skills/project-architecture-audit/SKILL.md). It reports findings outside
+the ticket audit gates and does not change the project.
+
 ### Deliver and verify
 
 `$deliver-change` takes a signed-off definition through written tests,

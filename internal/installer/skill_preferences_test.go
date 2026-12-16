@@ -43,3 +43,22 @@ func TestEmptyConfigurationKeepsSkillSource(t *testing.T) {
 		t.Fatalf("empty preference changed source: %q %v", updated, err)
 	}
 }
+
+func TestProjectArchitectureAuditUsesAuditPreference(t *testing.T) {
+	const source = "---\nname: project-architecture-audit\ndescription: Review project architecture\n---\n\nReport findings.\n"
+	plan := installationPlan{tree: deployment.Tree{}}
+	path := "skills/project-architecture-audit/SKILL.md"
+	if err := plan.tree.Add(path, "source", []byte(source), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	config := []byte("delivery:\n  audit:\n    harness: codex\n    model: reviewer\n    reasoning_effort: high\n")
+	if err := plan.applySkillPreferences(config); err != nil {
+		t.Fatal(err)
+	}
+	updated := string(plan.tree[path].Data)
+	for _, expected := range []string{"preferred_harness: codex", "preferred_model: reviewer", "preferred_reasoning_effort: high", "Report findings."} {
+		if !strings.Contains(updated, expected) {
+			t.Fatalf("missing %q in:\n%s", expected, updated)
+		}
+	}
+}

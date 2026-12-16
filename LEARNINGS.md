@@ -1,10 +1,18 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 51
+version: 52
 last-updated: 2026-12-16
 ---
 
 # SDLC Standards: Design Learnings
+
+## Review a project foundation separately from feature tickets
+
+Definition audit checks whether one ticket fits the established foundation.
+An operator may also need to assess the foundation itself. A separate manual,
+read-only audit can examine Vision, Architecture and their evidence without
+turning the review into a ticket gate, rewriting approved decisions or
+claiming a full implementation audit from a limited code sample.
 
 ## Ticket consistency does not establish project alignment
 

@@ -6,6 +6,13 @@ last-updated: 2026-12-16
 
 # Changelog
 
+## v4.0.38 - 2026-12-16
+
+- Add a manually invoked, read-only project architecture audit skill for
+  established projects. It checks Vision, Architecture, selected standards and
+  representative implementation evidence without creating a ticket gate.
+- Project the configured audit model preference into the installed skill.
+
 ## v4.0.37 - 2026-12-16
 
 - Make definition audit fail a ticket that conflicts with the project's
