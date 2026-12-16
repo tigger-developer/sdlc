@@ -76,6 +76,14 @@ component reuse, shared operations and variations, interfaces, state ownership,
 and essential algorithms or mechanisms. Link stable project architecture;
 describe only the delta and its dependencies.
 
+Write the design for a builder who did not join the definition conversation
+and may use a less capable model than the author. Resolve the material
+after-state contracts, including changed interfaces and data, transitions,
+failure and recovery behaviour, compatibility and security consequences where
+they apply. The builder should not need to infer these from ACs or tests, or
+research an unverified external contract to choose the design. This level of
+detail is required in the candidate submitted to the first definition audit.
+
 Use a short flow, after-state example, interface contract or pseudocode where it
 clarifies a decision. Do not prescribe every function, filename or statement.
 Identify routine details deliberately left open; do not leave significant

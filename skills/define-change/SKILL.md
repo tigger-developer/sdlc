@@ -67,6 +67,17 @@ change-specific title, Org hierarchy, description-list, and semantic-emphasis
 requirements in `ISSUES.md`; generic titles and visually unscannable drafts are
 not ready for audit.
 
+Finish all three definition components before submitting the **first** audit
+candidate: complete ACs for W work (or cited existing authority for a D fix),
+traced test descriptors with actions and observable expected results, and a
+detailed solution design. The design must make significant implementation
+decisions and after-state contracts explicit enough for a delivery agent to
+write test code and implement without reconstructing the author's reasoning.
+Resolve material ambiguity before audit; do not use audit rounds to develop an
+outline into a design. Test descriptors are part of the signed-off definition;
+executable test code is written in the separate delivery step. Keep design
+detail proportional to the change and leave routine coding choices to delivery.
+
 Identify affected documentation in Delivery Handoff. Where neither AT nor RT is justified,
 record why OT/UT evidence suffices for definition review; this permits delivery
 to skip test-code review, not to omit the final delivery-code gate.

@@ -1,7 +1,7 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 10
-last-updated: 2026-12-05
+version: 11
+last-updated: 2026-12-16
 ---
 
 # Shared review criteria
@@ -49,6 +49,20 @@ implementation, test-code needs no target production behaviour or final product
 docs, and delivery-code may leave human UTs pending. A complete package may still
 contain defects. A requester claim alone does not establish readiness.
 
+At the **first definition audit**, the submitted specification must already
+contain the complete requirements and acceptance criteria for W work (or cited
+existing requirement authority for a D fix), traced AT/RT/UT/OT test
+descriptors, and a detailed solution design. All three are prerequisites to
+PASS, not work to be developed across audit rounds. The test descriptors
+must state the action, observable expected result and credible evidence basis;
+they do not require executable test code at definition. The design must identify
+the material after-state decisions and contracts needed to implement those
+outcomes, proportionate to the change. Missing, placeholder, contradictory or
+materially underspecified content in any of the three parts is FAIL on the
+first assessment, and counts as an audit round. A later round may assess a
+corrected candidate; an auditor must never pass a partial definition on the
+promise that the builder will design it.
+
 ## Candidate, readiness and review boundaries
 
 - Assess the authorized scope and existing architecture, not a preferred
@@ -60,6 +74,13 @@ contain defects. A requester claim alone does not establish readiness.
   together. Do not demand execution of tests planned for delivery at that stage;
   require a verified basis for material external assumptions that determine
   their expected results. Reject a speculative simulation as delivery evidence.
+  Check whether a delivery agent working from the approved spec and existing
+  project authorities can write the tests and implement the change without
+  discovering new requirements, guessing an external contract or making a
+  significant architectural, interface, data, failure or security decision.
+  Routine coding choices may remain open. A stronger author's implicit intent
+  or an auditor's ability to infer a solution does not make the written design
+  sufficient for a less capable builder.
   A proposed new test framework, browser harness, mock layer, container topology,
   CI service or test-only production interface must appear in the design with a
   reason it is needed instead of simpler existing facilities. An unplanned or

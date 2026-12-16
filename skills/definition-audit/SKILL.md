@@ -12,6 +12,12 @@ entry point or launches the retired audit harness.
 
 Review the whole package:
 
+- On the first submitted audit candidate, require the full AC or existing
+  requirement authority, traced test descriptors and detailed solution design
+  together. FAIL a missing, placeholder or materially incomplete part; do not
+  grant a provisional PASS or defer its design to implementation. This
+  assessment consumes a definition audit round under REVIEW.md.
+
 - Requirements are bounded, observable, falsifiable, internally consistent and
   faithful to the authorized outcome. Scope exclusions and edge cases are clear.
 - Every requirement has credible, traced verification. Test definitions specify
@@ -24,9 +30,12 @@ Review the whole package:
   requirement authority. Reject new AC headings, new product behaviour or
   tests whose expected result depends on an unapproved requirement in the D
   ticket. A missing requirement needs separate W definition.
-- Solution design resolves significant responsibilities, interfaces, state,
-  failure handling and security decisions sufficiently for another agent to
-  deliver. It fits project architecture without unnecessary machinery. For any
+- Solution design resolves significant responsibilities, interfaces and data
+  contracts, state and transitions, essential mechanisms, failure and recovery,
+  compatibility, dependencies and security decisions where applicable. Check
+  that a builder can follow the written after-state without inventing those
+  decisions; leave only routine coding choices open. It fits project
+  architecture without unnecessary machinery. For any
   proposed new test harness, mock layer or other test architecture, verify the
   proposed design explains why simpler existing facilities are insufficient.
   Record an unjustified addition as a blocking finding, not a future builder

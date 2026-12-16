@@ -1,10 +1,19 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 49
-last-updated: 2026-12-05
+version: 50
+last-updated: 2026-12-16
 ---
 
 # SDLC Standards: Design Learnings
+
+## Audit the first builder handoff as a complete package
+
+Splitting definition from long-running implementation saves cost only when the
+signed-off specification carries the author's resolved decisions. ACs and test
+descriptors establish outcomes and evidence; they do not choose component,
+interface, state, failure or security design. The first definition audit must
+assess all three together and fail an incomplete package, so a less capable
+builder does not have to rediscover the design during delivery.
 
 ## Testing standards need explicit audit verdicts
 

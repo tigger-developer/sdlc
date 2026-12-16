@@ -1,10 +1,17 @@
 ---
 title: Changelog
 version: 2
-last-updated: 2026-12-05
+last-updated: 2026-12-16
 ---
 
 # Changelog
+
+## v4.0.36 - 2026-12-16
+
+- Require complete ACs or existing defect authority, traced test descriptors,
+  and a detailed builder-ready solution design in the first definition audit
+  submission. Reject partial packages instead of passing design work to the
+  delivery agent.
 
 ## v4.0.35 - 2026-12-05
 

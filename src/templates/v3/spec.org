@@ -352,9 +352,11 @@ contracts already defined elsewhere. If none are additional, say so concisely.
 :END:
 
 #+begin_comment
-Describe enough of the after-state for a new delivery agent to begin with the
-defined tests. Apply the SDLC ARCHITECTURE.md principles alongside the operator's
-direction, project architecture, selected standards and external contracts.
+Describe enough of the after-state for a new delivery agent to write test code
+and implement without reconstructing the definition conversation. Complete
+the design before the first definition audit; an outline or deferred design
+decision cannot pass. Apply the SDLC ARCHITECTURE.md principles alongside the
+operator's direction, project architecture, selected standards and external contracts.
 Resolve significant design decisions here; do not leave them for delivery to
 invent. Do not expand the design into a task list or duplicate stable
 architecture documents.
