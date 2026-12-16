@@ -1,6 +1,6 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 11
+version: 12
 last-updated: 2026-12-16
 ---
 
@@ -14,7 +14,7 @@ do not load `MAIN.md`, `AUDITS.md` or transport instructions through this route.
 
 | Purpose/profile | Required standards and evidence |
 |---|---|
-| Definition | `ISSUES.md`, `ARCHITECTURE.md`, `TESTING.md`, `CODING.md`, `SECURITY.md`, `DOCUMENTATION.md`; complete specification, named authorities and processed feedback |
+| Definition | `ISSUES.md`, `ARCHITECTURE.md`, `TESTING.md`, `CODING.md`, `SECURITY.md`, `DOCUMENTATION.md`; complete specification, project Vision and Architecture where established, named authorities and processed feedback |
 | Test-code | `CODING.md`, `TESTING.md`, `ARCHITECTURE.md`, `SECURITY.md`, `GIT.md`; actual tests, helpers, execution-enabling scaffolding and observations |
 | Delivery-code | Test-code standards plus `DOCUMENTATION.md`; complete production delta, affected tests, settled execution evidence and required product documentation |
 | Standalone | Coding/testing, architecture, security, Git and documentation criteria; existing project contracts, not invented SDLC requirements |
@@ -62,6 +62,17 @@ materially underspecified content in any of the three parts is FAIL on the
 first assessment, and counts as an audit round. A later round may assess a
 corrected candidate; an auditor must never pass a partial definition on the
 promise that the builder will design it.
+
+For definition review, inspect the project's current `docs/VISION.md` and
+`docs/ARCHITECTURE.md` when they are established, or the equivalent authorities
+named by its profile. Compare the ticket's outcomes and exclusions with the
+Vision's purpose, scope and non-goals; compare its solution with the project's
+component boundaries, ownership, technology choices, data and trust flows, and
+documented constraints. A material conflict, or a proposed departure without
+the required operator approval and updated authority, is a blocking FAIL even
+if the ticket's own ACs, tests and design agree with one another. If an
+established authority required for that comparison is unavailable, report it
+as a missing prerequisite; do not infer alignment from the ticket alone.
 
 ## Candidate, readiness and review boundaries
 

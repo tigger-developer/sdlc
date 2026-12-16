@@ -17,6 +17,11 @@ Review the whole package:
   together. FAIL a missing, placeholder or materially incomplete part; do not
   grant a provisional PASS or defer its design to implementation. This
   assessment consumes a definition audit round under REVIEW.md.
+- Read the project's established Vision and Architecture, or its named
+  equivalents. FAIL outcomes that conflict with purpose, scope or non-goals,
+  and designs that conflict with approved boundaries, ownership, technology,
+  data or trust flows. Require recorded approval and updated authority for a
+  material departure; internal consistency of the ticket is insufficient.
 
 - Requirements are bounded, observable, falsifiable, internally consistent and
   faithful to the authorized outcome. Scope exclusions and edge cases are clear.

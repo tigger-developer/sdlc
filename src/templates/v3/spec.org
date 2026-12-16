@@ -1,5 +1,5 @@
 #+TITLE: WNNN - [Concise change-specific title]
-#+SCHEMA: 12
+#+SCHEMA: 13
 #+SUBTITLE: Unified change specification
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
@@ -372,6 +372,10 @@ only a few sentences. Retain mandatory security impact.
 
 ** Architecture context
 
+- Vision alignment :: [Link the relevant project Vision purpose, scope and
+  non-goals; explain how this change fits, or record an approved departure.]
+- Architecture alignment :: [Link the relevant project Architecture boundaries,
+  components and constraints; explain fit or an approved departure.]
 - Relevant components :: [Existing components and responsibilities.]
 - Ownership boundary :: [What this project owns and what another system owns.]
 - Existing pattern :: [Pattern to preserve or intentionally replace.]

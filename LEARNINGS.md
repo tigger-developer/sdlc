@@ -1,10 +1,18 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 50
+version: 51
 last-updated: 2026-12-16
 ---
 
 # SDLC Standards: Design Learnings
+
+## Ticket consistency does not establish project alignment
+
+A specification can contain internally consistent ACs, tests and design while
+contradicting the project's approved purpose or architecture. Definition audit
+must compare it with established Vision and Architecture authorities, treat a
+material conflict as blocking, and require authorized changes to those
+authorities before accepting a departure.
 
 ## Audit the first builder handoff as a complete package
 

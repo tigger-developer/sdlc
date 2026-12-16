@@ -6,6 +6,13 @@ last-updated: 2026-12-16
 
 # Changelog
 
+## v4.0.37 - 2026-12-16
+
+- Make definition audit fail a ticket that conflicts with the project's
+  established Vision or Architecture, or relies on an unapproved departure.
+  Require both authorities in definition authoring and review where established.
+- Bump the specification template schema to 13 for its updated design contract.
+
 ## v4.0.36 - 2026-12-16
 
 - Require complete ACs or existing defect authority, traced test descriptors,

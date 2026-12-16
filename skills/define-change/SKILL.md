@@ -19,7 +19,12 @@ full, unchanged and retained in context. A skill transition does not reload them
 
 Read `/opt/sdlc/docs/MAIN.md`, `ISSUES.md`, `TESTING.md`, `CODING.md`,
 `ARCHITECTURE.md`, `GIT.md`, `DOCUMENTATION.md`, and `ORGMODE.md`, then the project
-profile and its selected standards and authorities.
+profile and its selected standards and authorities. Read the project's
+`docs/VISION.md` and `docs/ARCHITECTURE.md` when established, or the equivalents
+named by its profile, before drafting. Resolve any conflict with their scope,
+non-goals or approved architecture before submitting the definition for audit;
+record and obtain required approval for a material departure rather than
+silently overriding those authorities.
 
 Work on the project's recorded primary branch under `GIT.md` and
 `DELIVERY.md`. Do not create a feature branch during definition. Primary's
