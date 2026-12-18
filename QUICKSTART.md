@@ -1,6 +1,6 @@
 ---
 title: SDLC v3 Quickstart
-version: 10
+version: 11
 last-updated: 2026-12-18
 ---
 
@@ -208,7 +208,14 @@ Invoke:
 $define-change
 ```
 
-Review the generated `spec.org`. A builder must be able to work from its
+For a change spanning several tickets, describe the outcome to the same skill.
+It defaults to [paired definition](skills/define-change/references/paired-definition.md).
+Discuss the user journey and shared design before splitting the work. Review
+the updated Vision, Architecture, `docs/work.org` plan and specifications
+together. One explicit sign-off can cover the named passing revisions.
+Paired development is a separate implementation route.
+
+Review each generated `spec.org`. A builder must be able to work from its
 requirements, traced test definitions and detailed design without the drafting
 conversation. The author reviews them together in the current session.
 Sign off only after `audits.yaml` records PASS and `docs/work.org` places the

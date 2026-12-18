@@ -1,6 +1,6 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 13
+version: 14
 last-updated: 2026-12-18
 ---
 
@@ -58,10 +58,12 @@ in the existing review result, including on PASS.
   tools they invoke. At delivery include the production implementation.
 - FAIL a prohibition breach, an unjustified exception or a choice lacking
   required permission. Identify the rule and evidence. Distinguish mandatory
-  rules from recommendations. For example, `node --test` requires checking
-  NODE even without a package manifest. Verify existing authorization covers
-  that use or require explicit approval before introduction. Installation on
-  the host, a passing test or generic sign-off alone cannot establish consent.
+  rules from recommendations. For example, NODE prohibits introducing Node.js
+  or npm without explicit human permission, even for development tools.
+  A `node --test` command triggers this check even without a package manifest.
+  Verify the approved baseline covers that use or require the specific
+  permission and rationale under NODE. Host availability, a passing test or
+  generic sign-off alone cannot establish consent.
 
 ## Reject incomplete submissions
 
@@ -98,6 +100,24 @@ the required operator approval and updated authority, is a blocking FAIL even
 if the ticket's own ACs, tests and design agree with one another. If an
 established authority required for that comparison is unavailable, report it
 as a missing prerequisite; do not infer alignment from the ticket alone.
+
+### Joint definition review
+
+For paired definition, inspect the updated Vision and Architecture, the
+implementation plan in `docs/work.org` and every participating specification
+as one candidate. FAIL affected tickets for missing or stale authorities,
+unsupported changes to the baseline, gaps or contradictions between tickets,
+unworkable dependencies or integration order, or a journey without credible
+verification. Check boundaries and failure paths shared by several tickets.
+Verify each builder can follow the linked contracts and local design without
+the drafting conversation. A plan alone cannot supply missing design detail.
+
+Apply the normal definition criteria and give a separate verdict for each
+ticket assessed. A shared blocker fails every dependent ticket. Charge one
+round to each ticket assessed in the joint review, with its own cycle and
+history. Check remaining allowances before submission. A joint review grants
+no extra rounds. Recheck affected boundaries on reassessment without reopening
+unaffected tickets solely because they share a plan.
 
 ## Candidate, readiness and review boundaries
 

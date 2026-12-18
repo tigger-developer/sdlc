@@ -1,6 +1,6 @@
 ---
 title: Canonical Audit Record
-version: 4
+version: 5
 last-updated: 2026-12-18
 ---
 
@@ -57,6 +57,11 @@ limitations, prior-finding dispositions and provisional-condition evidence.
 Gates are `definition`, `test-code`, `delivery-code`; methods are `self`
 and `independent`; verdicts are `PASS`, `FAIL`, `PROVISIONAL PASS`.
 Profiles are `SDLC`, `paired`, `emergency`, `spike` or `non-SDLC`.
+Paired definition uses profile `SDLC` and gate `definition`. Reserve `paired`
+for paired development. For a joint assessment, append one review in each
+assessed ticket's own record. Cite the same frozen package and participating
+revisions in evidence, with each ticket's own round, findings and verdict.
+Reference shared findings by stable ID and source. Do not create a group ledger.
 For managed gates, cycle and round are positive integers and rounds range from
 1 to 5 per gate/cycle. A bounded standalone or spike review records its profile
 and authorized budget; gate and cycle may be null, and round counts assessments

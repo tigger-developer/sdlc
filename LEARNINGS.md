@@ -1,10 +1,19 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 53
+version: 54
 last-updated: 2026-12-18
 ---
 
 # SDLC Standards: Design Learnings
+
+## Shared decisions and observations can serve several tickets
+
+Splitting work before settling shared decisions spreads each amendment
+across the ticket set. Develop the journey and design together, keep durable
+decisions in Vision and Architecture and link the sequence from the existing
+work ledger. A joint review still needs a verdict per ticket. Likewise,
+one operator walkthrough can establish several outcomes while leaving an
+unobserved one pending.
 
 ## A tool can enter the architecture through a test command
 

@@ -1,7 +1,7 @@
 ---
 title: Specification Standards
-version: 8
-last-updated: 2026-11-22
+version: 9
+last-updated: 2026-12-18
 ---
 
 # Specification Standards
@@ -348,6 +348,27 @@ does not apply to an independent auditor's read-only standards review.
 Never give a human an identifier without its descriptor. Write, for example,
 `FR-012 - repeated installation is a no-op`, not merely `FR-012`. The same rule
 applies to test IDs, ticket numbers, findings, and commit hashes.
+
+## Implementation planning in work.org
+
+Use primary's `docs/work.org` as the living implementation plan. Do not
+create a parallel `IMPLEMENTATION-PLAN.md`. Preserve existing historical
+plans and link to them where needed.
+
+For related tickets, keep one short outcome heading outside the ticket
+headlines. Link the relevant Vision and Architecture sections. Show the
+delivery order, dependencies and their release conditions, parallel work,
+integration points and the acceptance journey. Link each step to the
+canonical work item by stable Org ID with its ticket number and descriptor.
+Make the next safe work clear, including what is waiting and why.
+
+Each ticket keeps one headline under Work items. Keep its description,
+dependencies, implementation holds and links to the specification and
+available audit and validation evidence current. The headline owns lifecycle
+state. The plan links to these facts without duplicating statuses, verdicts,
+ACs or design contracts. Update it when dependencies, holds, sequencing or
+integration change and reconcile it at sign-off and closure. An order of
+work grants no delivery authority.
 
 ## Change control
 

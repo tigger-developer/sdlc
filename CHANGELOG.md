@@ -1,10 +1,21 @@
 ---
 title: Changelog
 version: 2
-last-updated: 2026-12-16
+last-updated: 2026-12-18
 ---
 
 # Changelog
+
+## v4.0.40 - 2026-12-18
+
+- Pair with the operator on shared outcomes and design before splitting
+  tickets. Update Vision and Architecture, maintain the implementation plan
+  in work.org and review the set together with per-ticket decisions.
+- Allow one operator walkthrough to supply evidence for several tickets.
+  Keep individual UT definitions, observations and results. Advance the
+  spec and validation templates to schemas 15 and 3 respectively.
+- Make the restriction on introducing Node.js without permission explicit
+  in the design audit, including use as a test runner.
 
 ## v4.0.39 - 2026-12-18
 

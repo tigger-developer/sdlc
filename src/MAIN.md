@@ -1,6 +1,6 @@
 ---
 title: Lean Software Delivery Standards
-version: 12
+version: 13
 last-updated: 2026-12-18
 ---
 
@@ -127,7 +127,7 @@ resolved absolute filesystem path, not by relying on `PATH`.
 
 Normal delivery has two phases and two human gates:
 
-1. **Define:** create one context-independent `spec.org` containing context,
+1. **Define:** create one context-independent `spec.org` per ticket containing context,
    acceptance criteria, traced test definitions, edge cases, and solution
    design. The `define-change` workflow checks and corrects its own draft, runs
    the `definition-audit` skill in-session, then obtains operator sign-off.
@@ -149,6 +149,11 @@ using only `spec.org`, `.sdlc/project.yaml`, the named authorities, and the
 repository. Uncaptured conversation or hidden assumptions fail the gate.
 
 ## Delivery modes
+
+For an outcome spanning several tickets, `define-change` defaults to paired
+definition and design with the operator. Update Vision, Architecture and
+`docs/work.org` alongside the specs and review the set together. Paired
+definition stays within Define and grants no paired development authority.
 
 `define-change` defaults to **ATTENDED** unless the operator explicitly invokes
 hands-off definition: it may ask the operator for the bounded

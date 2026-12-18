@@ -13,6 +13,12 @@ Record evidence for applicable constraints and permissions even on PASS.
 
 Review the whole package:
 
+- For paired definition, apply REVIEW's joint definition criteria to the
+  updated Vision, Architecture, work plan and specs in one assessment.
+  Return findings and a verdict per ticket, including shared blockers.
+- Check the proposed stack for anti-patterns, including test tooling.
+  For example, FAIL an unapproved introduction of Node.js even solely
+  to run tests. Cite the applicable standard and evidence.
 - On the first submitted audit candidate, require the full AC or existing
   requirement authority, traced test descriptors and detailed solution design
   together. FAIL a missing, placeholder or materially incomplete part; do not

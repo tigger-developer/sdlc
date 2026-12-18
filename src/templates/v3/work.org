@@ -5,8 +5,8 @@
 #+TAGS: feature defect maintenance migration legacy
 #+OPTIONS: toc:2 num:nil
 
-This is the project's canonical work and requirements index. Each fact has one
-authoritative representation:
+This is the project's implementation plan and canonical work and requirements
+index. Each fact has one authoritative representation:
 
 - *Current lifecycle state* :: The TODO keyword on the work-item headline.
 - *Classification* :: One or more tags on that headline.
@@ -62,7 +62,7 @@ provides a durable cross-cutting category that the standard tags cannot express.
 ** Work-item structure
 
 #+begin_example
-** TODO WNNN - Concise descriptor :feature:
+,** TODO WNNN - Concise descriptor :feature:
 :PROPERTIES:
 :CUSTOM_ID: w-nnn
 :PRIORITY: P1
@@ -71,11 +71,31 @@ provides a durable cross-cutting category that the standard tags cannot express.
 :END:
 
 - *Specification:* [[file:../tickets/WNNN-concise-descriptor/spec.org][WNNN - Concise descriptor]]
+- Prerequisites :: [Linked work item and condition that permits this work.]
+- Holds :: [Applicable restriction and authority needed to lift it.]
+- Evidence :: [Link the audit and validation records as they become available.]
 #+end_example
 
 Use =OWNER= and =BRANCH= properties only when concurrent work needs explicit
 coordination. Use =MIGRATION_DISPOSITION= only to preserve an immutable migration
 classification; it is provenance, not current state.
+
+** Planning related work
+
+For each shared outcome, add a descriptive top-level heading without a TODO
+keyword. Keep its tickets under Work items. Follow ISSUES.md and replace the
+working brief with links to agreed decisions. Keep the sequence current.
+
+#+begin_example
+,* [Outcome the operator can verify]
+
+- Scope :: [Link to the Vision outcome and exclusions.]
+- Shared design :: [Link to the Architecture contracts and transition.]
+- First :: [[#w-nnn][WNNN - Concise descriptor]] [What it enables.]
+- In parallel :: [Link independent work and identify the shared constraint.]
+- Integration :: [What must come together and when it is safe to proceed.]
+- Acceptance :: [Link to the relevant user journey and test definitions.]
+#+end_example
 
 * Work items
 

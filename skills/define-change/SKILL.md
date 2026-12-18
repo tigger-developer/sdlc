@@ -1,6 +1,6 @@
 ---
 name: define-change
-description: Define and audit one lean SDLC v3 change through operator sign-off, without implementing it.
+description: Define a change or pair with the operator on a multi-ticket outcome and design through definition audit and sign-off.
 ---
 
 ## Initialization prerequisite
@@ -46,13 +46,22 @@ ordinary progress report is not a handback. Any interruption or operator
 response returns the skill to ATTENDED until HANDS-OFF is explicitly invoked
 again.
 
-Ask no more than three concise free-form questions needed to define product
-scope. If operator direction raises unresolved test or design choices, ask no
+For the first cut of a shared outcome spanning multiple tickets, default to
+**paired definition**. Also use it on explicit request for a single change.
+Read `/opt/sdlc/skills/define-change/references/paired-definition.md` for
+that route only. Follow its discovery and design steps before allocating
+tickets, then apply the rules below per ticket with one joint review and
+sign-off presentation. Explicit HANDS-OFF may elaborate settled decisions
+but cannot supply missing operator decisions or claim paired participation.
+
+For an ordinary single change, ask no more than three concise free-form
+questions needed to define product scope. If operator direction raises
+unresolved test or design choices, ask no
 more than three additional questions for each affected area. Do not use
 multiple-choice UI.
 
-Reserve the next shared numeric ID on primary under `DELIVERY.md`, using W
-for a new work item. Reuse a defect's D identity and its existing ticket
+For each new ticket, reserve the next shared numeric ID on primary under
+`DELIVERY.md`, using W for a new work item. Reuse a defect's D identity and its existing ticket
 directory when defining its fix. Create `tickets/WNNN-descriptor/spec.org` for
 new W work or add `spec.org` beside the existing D ticket's `defect.org`, from
 `/opt/sdlc/docs/templates/v3/spec.org`. Include context, falsifiable acceptance

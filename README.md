@@ -1,6 +1,6 @@
 ---
 title: Lean SDLC for Coding Agents
-version: 14
+version: 15
 last-updated: 2026-12-18
 ---
 
@@ -169,10 +169,16 @@ rules.
 
 ### Define the change
 
-`$define-change` prepares one `spec.org` containing the outcome, boundaries,
+`$define-change` prepares one `spec.org` per ticket containing the outcome, boundaries,
 acceptance criteria, test definitions, and enough solution design for another
 agent to implement it. The definition-audit skill reviews that package.
 The person signs off before standard delivery begins.
+
+For related tickets, start with [paired definition and design](skills/define-change/references/paired-definition.md).
+Update Vision and Architecture together, use `docs/work.org` as the living
+implementation plan and review the specifications together. One operator
+walkthrough can [verify several tickets](src/TESTING.md#shared-user-test-execution)
+with a separate result for each user test.
 
 For an explicit, read-only review of an established project's Vision and
 Architecture, invoke the [project-architecture-audit

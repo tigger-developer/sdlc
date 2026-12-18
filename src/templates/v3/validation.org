@@ -1,5 +1,5 @@
 #+TITLE: WNNN - Validation Evidence
-#+SCHEMA: 2
+#+SCHEMA: 3
 #+STARTUP: content
 #+OPTIONS: toc:2 num:nil
 #+TODO: AMBER RED | GREEN
@@ -16,6 +16,10 @@ method; use a reviewer role only where relevant, not a personal name. Follow
 DOCUMENTATION.md: record outcomes, not conversations or who reported them.
 Current states belong only here, not in spec.org or a separate result table.
 Suite output can support multiple RTs, but each ID needs its own current record.
+For a shared UT run, retain one dated run with a stable CUSTOM_ID under a
+participating UT. Each ticket keeps its own test heading. For RED or GREEN
+cite the tested revision and link EVIDENCE to the relevant observation under
+TESTING.md. Do not copy a blanket result across tickets.
 AT is ticket-specific automated verification; RT is retained regression coverage.
 OT is one-off verification and UT requires human participation. AC is a requirement.
 Remove instructional placeholders; empty properties do not establish evidence.

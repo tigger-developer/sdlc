@@ -28,9 +28,11 @@ internal PASS or an accepted isolated independent result in `audits.yaml`,
 or a still-current historical external PASS linked by that record. Review method never substitutes
 for sign-off or ACTIVE state. Do not repeat an accepted review merely to change
 its method; no new external verdict or failure is required.
-Check documented dependencies and implementation holds; only explicit operator
-authority lifts a hold. If the
-operator now lifts a hold, move the item to `ACTIVE` before admission once the
+Check the current sequence, prerequisites and integration points in primary's
+`docs/work.org` against the approved handoff. Keep the plan current as
+dependencies change. Check documented dependencies and implementation holds.
+Only explicit operator authority lifts a hold. If the operator now lifts a
+hold, move the item to `ACTIVE` before admission once the
 remaining conditions are satisfied.
 Do not trust copied gate metadata or begin by rerunning definition audits. A
 material specification change outside DELIVERY.md's Hands-off delivery decision

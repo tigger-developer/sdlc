@@ -1,5 +1,5 @@
 #+TITLE: WNNN - [Concise change-specific title]
-#+SCHEMA: 14
+#+SCHEMA: 15
 #+SUBTITLE: Unified change specification
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
@@ -63,6 +63,9 @@ Test definition:
 Give each detailed fact one home: ACs own outcomes, design owns exact after-state
 contracts, tests own actions and observable expectations, and handoff owns entry
 conditions and required reading. Link between them; do not copy entire contracts.
+For paired definition, link the updated Vision, Architecture and relevant
+implementation sequence in =docs/work.org=. Identify shared contracts by
+section and revision. Make each ticket's local design independently buildable.
 The Synopsis and explicit test expectations are intentional repetitions. Preserve
 material detail without imposing a word limit or creating a second summary file.
 
@@ -312,7 +315,7 @@ merely to satisfy the example layout.
 
 - Covers :: [[#ac-nnn-2][ACNNN.2 - Descriptive boundary]]
 - Validation method :: User validation; specify a role only where relevant.
-- Procedure :: [Short human validation procedure.]
+- Procedure :: [Human steps, including the relevant step of a shared run if applicable.]
 - Expected :: [What the reviewer must observe or decide.]
 - Record :: Write the dated result to =validation.org=.
 

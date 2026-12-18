@@ -1,7 +1,7 @@
 ---
 title: Testing Standards
-version: 7
-last-updated: 2026-12-04
+version: 8
+last-updated: 2026-12-18
 ---
 
 # Testing Standards
@@ -145,6 +145,37 @@ All required UTs must be GREEN before final acceptance, merge or closure. They
 may remain AMBER during unattended delivery and delivery-code review. This
 minimum applies to specifications, not exploratory spike briefs or standalone
 code reviews, and does not invent advance gates for paired/emergency work.
+
+### Shared user-test execution
+
+One operator walkthrough may establish several tickets' UTs on the same
+integrated candidate. Each specification still defines its own meaningful
+UTs and observable expectations. Before the run, map steps to the ticket,
+test ID and outcome each step can demonstrate. Prepare authorized fixtures
+and ask for human judgement once per distinct observation. One operator
+report can cover several outcomes when its scope is clear.
+
+Record the run once under a stable Org link beneath a participating UT in
+one ticket's `validation.org` on primary. Include date, exact integrated
+revision and local changes, material settings and environment, actions,
+observations and operator assessment. Preserve the dated run and its link
+when later results supersede it.
+
+Keep each UT's own validation heading and current state under ORG-SCHEMA.
+For RED or GREEN record the tested revision in `REVISION`. In `EVIDENCE`,
+link to the specific observation and explain how it bears on that UT.
+GREEN requires operator confirmation of every required outcome. An observed
+behavioural failure is RED. Absent a demonstrated failure, partial, skipped,
+inconclusive or stale evidence stays AMBER with a `REASON`.
+
+For example, opening a book from an email and resuming it on another device
+can verify both edition selection and saved position. If the second device
+is unavailable, the first check can pass while the second remains AMBER.
+The run says nothing about an expired link unless that case was exercised.
+
+After a candidate or environment change, reassess each affected observation.
+Retain unaffected evidence with reasons and repeat only affected checks.
+Sharing evidence grants no acceptance, merge, deployment or closure authority.
 
 ## Test architecture
 

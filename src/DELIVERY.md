@@ -1,6 +1,6 @@
 ---
 title: Delivery Execution and Record Responsibilities
-version: 12
+version: 13
 last-updated: 2026-12-18
 ---
 
@@ -202,6 +202,10 @@ This section governs SDLC-managed delivery. A standalone standards audit uses
 DOCUMENTATION's review criteria and does not require gate, validation, sign-off or
 closure records.
 
+Paired definition updates both Vision and Architecture with the ticket set
+before definition review. During delivery keep the implementation plan in
+primary's `docs/work.org` current under ISSUES and check it again at closure.
+
 Definition identifies affected documentation in the handoff. Update it during
 delivery and include it in the final delivery-code audit: verify usage,
 configuration, interfaces and architecture wherever the change affects them,
@@ -301,6 +305,10 @@ fixture is AMBER; AT/RT RED requires an executed intended assertion failure befo
 implementing the target behaviour. Initially GREEN preservation tests need no artificial RED.
 Readiness checks verify recorded structure, not evidence truth or adequate coverage.
 Closure requires current GREEN for every required test, including operator UTs.
+Where UTs overlap, offer one walkthrough under TESTING's shared user-test
+execution rule. Check that the linked run and actual observations cover each
+claimed result on the relevant candidate. Leave UTs AMBER pending operator
+participation during hands-off execution.
 
 The explicit legacy ticket-migration skill has one historical-record
 exception. It may infer delivery when either its near-complete rule has at least
