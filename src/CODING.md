@@ -1,7 +1,7 @@
 ---
 title: Coding Standards
-version: 1
-last-updated: 2026-11-07
+version: 2
+last-updated: 2026-12-18
 ---
 
 # Coding Standards
@@ -52,8 +52,11 @@ acceptable only when the underlying condition is understood, the specific rule
 is named, and an adjacent comment explains why the code is safe. Broad or
 file-wide suppression is prohibited.
 
-Technology-specific standards live under `/opt/sdlc/docs/technologies/`. Load
-only those selected by the project's standards profile.
+Read applicable standards under `/opt/sdlc/docs/technologies/` for the
+project profile and technologies proposed or used in the change. Include
+test runners, build scripts and CI. Before adding tooling, check project
+exclusions and required permissions. Default tooling suggestions above
+cannot authorize a new dependency or override a technology standard.
 
 ## Comments and documentation
 

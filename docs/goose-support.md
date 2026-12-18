@@ -19,7 +19,7 @@ The plugin uses Goose's native `PreToolUse` event, passes its JSON payload
 to the shared command guard and sets `on_failure: block`. Policy rejection
 returns exit status 2 before the tool runs. Hook startup errors and timeouts
 must also block. `BeforeShellExecution` cannot veto execution and is not
-a substitute. No legacy external-audit adapter is installed for Goose.
+a substitute.
 
 This requires a Goose build supporting user-level plugins, `PreToolUse`
 and `on_failure: block`, as described in the

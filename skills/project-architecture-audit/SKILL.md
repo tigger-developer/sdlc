@@ -29,8 +29,10 @@ Assess the foundation as a coherent whole:
   other projects and services. A documented departure has the required
   operator authority; a ticket or implementation does not silently amend the
   foundation.
-- Technology choices, dependencies and integration contracts are justified
-  by actual needs and comply with selected standards. Identify unsupported
+- Check actual and proposed tooling, including test and CI commands, against
+  project exclusions, technology-specific anti-patterns and required approvals.
+  Technology choices, dependencies and integration contracts must meet actual
+  needs and comply with applicable standards. Identify unsupported
   external assumptions rather than treating a simulation as proof.
 - Data and state ownership, trust and privilege boundaries, sensitive-data
   handling, failure and recovery, compatibility and operational constraints

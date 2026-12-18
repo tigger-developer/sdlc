@@ -102,8 +102,7 @@ security, technology and TDD/testing standards without full SDLC readiness,
 definition gates or documentation artefacts. The caller is responsible for
 invoking each review at the stated stage; no model can prove that timing.
 
-The old external audit harness is retired. Do not call the harness, first provoke an
-external failure, or launch another model/agent/context. Address all findings
+Keep both reviews in this session. Do not launch another reviewer. Address findings
 as a batch, rerun affected checks and reassess the candidate. Record each review
 in `audits.yaml` under `AUDIT-RECORD.md`, linked from the brief's Findings.
 Stop for an unremediable defect, exhausted invocation budget or human-only
@@ -118,8 +117,8 @@ Add a Findings section to the brief:
 - approaches not tried, and why;
 - the spike branch and checkpoint commits, each with a descriptor;
 - links to both internal review entries, which record the reviewed candidates,
-  standards, findings, remediation, checks, limitations and actual separation. No legacy harness failure reference or verdict is required. Record reviews only in `audits.yaml` under `AUDIT-RECORD.md`; the brief's
-  Findings section links it rather than duplicating the audit.
+  standards, findings, remediation, checks, limitations and actual separation.
+  Keep review records only in `audits.yaml` under `AUDIT-RECORD.md`.
 
 Return to ATTENDED and present the brief. The operator decides:
 

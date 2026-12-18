@@ -82,6 +82,9 @@ Resolve material ambiguity before audit; do not use audit rounds to develop an
 outline into a design. Test descriptors are part of the signed-off definition;
 executable test code is written in the separate delivery step. Keep design
 detail proportional to the change and leave routine coding choices to delivery.
+Walk each material flow through the proposed solution under ARCHITECTURE.md.
+Check the relevant technology standards for prohibited patterns and permissions,
+including the intended test runner, before submitting the candidate.
 
 Identify affected documentation in Delivery Handoff. Where neither AT nor RT is justified,
 record why OT/UT evidence suffices for definition review; this permits delivery

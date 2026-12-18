@@ -48,7 +48,7 @@ func TestReviewStandaloneAndSpikeUseFallbackAndPrivateDiagnostics(t *testing.T) 
 			if err := os.WriteFile(code, []byte("package fixture\n"), 0600); err != nil {
 				t.Fatal(err)
 			}
-			registry, err := filepath.Abs(filepath.Join("..", "..", "src", "prompts", "audits.yaml"))
+			registry, err := filepath.Abs(filepath.Join("..", "..", "docs", "archive", "audits.yaml"))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -111,7 +111,7 @@ fi
 			if err := os.WriteFile(code, []byte("package fixture\n"), 0600); err != nil {
 				t.Fatal(err)
 			}
-			registry, err := filepath.Abs(filepath.Join("..", "..", "src", "prompts", "audits.yaml"))
+			registry, err := filepath.Abs(filepath.Join("..", "..", "docs", "archive", "audits.yaml"))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -149,7 +149,7 @@ func TestStandaloneToolIncidentKeepsNativeSessionPrivate(t *testing.T) {
 	if err := os.WriteFile(code, []byte("package fixture\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	registry, err := filepath.Abs(filepath.Join("..", "..", "src", "prompts", "audits.yaml"))
+	registry, err := filepath.Abs(filepath.Join("..", "..", "docs", "archive", "audits.yaml"))
 	if err != nil {
 		t.Fatal(err)
 	}

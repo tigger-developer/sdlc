@@ -1,7 +1,7 @@
 ---
 title: Shared Review Criteria and Profiles
-version: 12
-last-updated: 2026-12-16
+version: 13
+last-updated: 2026-12-18
 ---
 
 # Shared review criteria
@@ -37,6 +37,31 @@ record, test colour, traceability matrix or closure. Spike review requires no
 definition gate, fixed-spec readiness, full workflow or product documentation.
 Neither profile authorizes merge or deployment. Missing context is reported,
 not replaced with invented requirements or a full PASS.
+
+## Check the design and technology constraints
+
+At every gate, including self-audit, identify project exclusions, anti-patterns
+and choices requiring approval in the relevant technology standards.
+Check the original evidence against each applicable constraint. Where a
+standard allows exceptions, assess the specific justification and safeguards.
+Record the material checks with specific evidence and any approval reference
+in the existing review result, including on PASS.
+
+- At definition, trace each material outcome through its design and test
+  descriptor. Follow the normal and relevant failure paths from entry to
+  observable result. Identify the owner, mechanism, contracts and state changes
+  at each boundary. FAIL if the builder must choose a significant mechanism
+  or infer it from the expected result. Inspect the proposed test stack too.
+- At test-code and delivery-code review, compare the actual tools and patterns
+  with the authorized baseline. Inspect changed tests, helpers, dependencies,
+  build and CI entry points and recorded commands. Follow wrappers to the
+  tools they invoke. At delivery include the production implementation.
+- FAIL a prohibition breach, an unjustified exception or a choice lacking
+  required permission. Identify the rule and evidence. Distinguish mandatory
+  rules from recommendations. For example, `node --test` requires checking
+  NODE even without a package manifest. Verify existing authorization covers
+  that use or require explicit approval before introduction. Installation on
+  the host, a passing test or generic sign-off alone cannot establish consent.
 
 ## Reject incomplete submissions
 
@@ -211,7 +236,7 @@ authority before resuming; infrastructure cannot replenish rounds on its own.
 Use `AUDIT-RECORD.md` for the structured record and reset provenance. The
 five-round limit bounds autonomous work; it is not a prohibition on live
 operator-directed review. External audit means an explicitly invoked independent
-fresh-context reviewer, not the retired audit harness.
+fresh-context reviewer.
 
 The five-round ceiling is process policy, not an infrastructure override. The
 implementing project may choose timeouts and bounded transport recovery, which

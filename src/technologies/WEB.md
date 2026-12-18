@@ -8,10 +8,10 @@ or TypeScript source also load
 
 When a Go application serves HTML, CSS, or JavaScript, the server-side patterns in `/opt/sdlc/docs/technologies/GO.md` (HTTP server, error handling, timeouts) apply for the server; the standards in this document apply for the response payload.
 
-Hugo projects also load `/opt/sdlc/docs/technologies/HUGO.md`. Projects that
-use Node.js as an application runtime, or npm-managed packages in their build,
-also load `/opt/sdlc/docs/technologies/NODE.md`. npm-managed development tooling
-does not by itself justify selecting Node.js as the production runtime.
+Hugo projects also load `/opt/sdlc/docs/technologies/HUGO.md`. For any
+proposed or actual Node.js or npm use, including a test runner without npm
+packages, load `/opt/sdlc/docs/technologies/NODE.md`. Approval for development
+tooling alone does not authorize Node.js in production.
 
 ## Source vs Rendered Tier Model
 

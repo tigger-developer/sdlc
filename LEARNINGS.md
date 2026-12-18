@@ -1,10 +1,17 @@
 ---
 title: "SDLC Standards: Design Learnings"
-version: 52
-last-updated: 2026-12-16
+version: 53
+last-updated: 2026-12-18
 ---
 
 # SDLC Standards: Design Learnings
+
+## A tool can enter the architecture through a test command
+
+A project profile may describe only the production stack. Reviewers need to
+trace actual commands as well as manifests and compare them with the approved
+baseline. Even a built-in runner can introduce a runtime requiring permission.
+A design that omits how tests will run leaves that decision to the builder.
 
 ## Review a project foundation separately from feature tickets
 

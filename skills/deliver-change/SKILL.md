@@ -133,6 +133,10 @@ do not infer PASS from passing tests, a validator result, a skill load, or a
 summary from the previous agent. If the current package already has an accepted
 recorded PASS, proceed without repeating the audit merely to change its method.
 
+Before introducing or running new tooling, check the approved design, project
+exclusions and applicable technology standards, including test-only tools.
+Resolve missing authority before use. An installed executable grants no permission.
+
 Before writing test code, check the specification's evidence basis for external
 behaviour. Do not build a speculative service harness to make an approved test
 appear executable. If a material contract or expected outcome is unsupported,
@@ -199,7 +203,7 @@ Before requesting another audit either stage, address **every** finding as a bat
 remediate valid findings and challenge incorrect or out-of-scope findings with
 evidence under `/opt/sdlc/docs/AUDITS.md`. Raise doubtful or unresolved disputes
 to the operator; never silently waive findings or expand scope to obtain a PASS.
-The old external harness is retired. Use self-review by default; launch an
+Use self-review by default. Launch an
 independent reviewer only for a specific audit explicitly requested by the
 operator under `AUDITS.md`. Do not re-audit the signed-off definition without a
 material change.

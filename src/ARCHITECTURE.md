@@ -84,6 +84,14 @@ they apply. The builder should not need to infer these from ACs or tests, or
 research an unverified external contract to choose the design. This level of
 detail is required in the candidate submitted to the first definition audit.
 
+For each material flow, show where it enters, which component performs each
+change, what crosses each boundary and what persists or returns on success
+and failure. Give a concrete contract or worked example where the prose
+allows incompatible implementations. Link existing decisions precisely.
+Include the test approach and any new tooling. Explain how the chosen
+mechanisms avoid relevant stack anti-patterns and cite required approvals.
+A component list or a restatement of the ACs leaves the design unresolved.
+
 Use a short flow, after-state example, interface contract or pseudocode where it
 clarifies a decision. Do not prescribe every function, filename or statement.
 Identify routine details deliberately left open; do not leave significant

@@ -1,7 +1,7 @@
 ---
 title: Emergency Delivery Standards
-version: 5
-last-updated: 2026-10-29
+version: 6
+last-updated: 2026-12-18
 ---
 
 # Emergency Delivery Standards
@@ -85,8 +85,8 @@ blocking findings within the configured limits. After its effective PASS,
 consolidate the actual requirements, test definitions and solution design
 without inventing advance ceremony. Run the retrospective
 definition review with `definition-audit` under `AUDITS.md` in the current
-session, using emergency scope. Use `code-audit` for the delivery review; the
-old external harness is retired. Correct documentary errors; refer behaviour or design changes to the
+session, using emergency scope. Use `code-audit` for the delivery review.
+Correct documentary errors. Refer behaviour or design changes to the
 operator for normal delivery. Complete outstanding user tests against the audited
 candidate. Missing AT/RT/OT results block audit admission; outstanding UTs block closure.
 

@@ -1,22 +1,21 @@
 ---
 title: Lean SDLC for Coding Agents
-version: 13
-last-updated: 2026-10-29
+version: 14
+last-updated: 2026-12-18
 ---
 
 # Lean SDLC for Coding Agents
 
-## Review without the retired audit harness
+## Review a change
 
-**The old automatic audit harness is retired.** Workflow audit steps use `definition-audit`, `test-code-audit` and
-`code-audit` internally in the current session, without attempting an external
-call first. Readiness checks, review criteria and human approval remain.
+Workflow gates use `definition-audit`, `test-code-audit` and `code-audit`
+in the current session. Readiness checks and human approvals still apply.
 
 The three audit skills perform **self-audit only**. For an explicitly requested
 independent review, start a fresh session or an authorized isolated native
 sub-agent at [INDEPENDENT-AUDITOR.md](src/INDEPENDENT-AUDITOR.md), with a bounded
 brief and original candidate evidence. Do not pass the author's conversation
-or use a self-audit skill. [AUDITS.md](src/AUDITS.md) defines the caller's
+or use a self-audit skill. [INDEPENDENT-CALLER.md](src/INDEPENDENT-CALLER.md) defines the caller's
 isolation and evidence responsibilities. The reviewer loads engineering
 criteria, without MAIN or delivery orchestration. Both methods use the same
 [review criteria](src/REVIEW.md); self-review is labelled non-independent.
@@ -62,8 +61,7 @@ complexity led to a separate project.
 Building and installing the SDLC commands requires Go 1.23 or later[^go],
 Git and a `trash` command on `PATH`[^trash]. Installation also requires at
 least one supported coding-agent harness unless using `--bare`. GitHub CLI is needed only for migrating an SDLC v1
-project's GitHub tickets. Hermes auditing also requires `uv` and a supported
-installed Hermes runtime; see the [harness guide](src/HARNESS.md).
+project's GitHub tickets.
 
 ### Installing under /opt/sdlc
 
@@ -188,37 +186,6 @@ implementation, recorded results, and review of the finished change. Automated
 regression tests establish RED and GREEN where applicable; operator and one-off
 tests remain separately identified.
 
-### Historical audit harness
-
-The implementation described below is **retired historical material**. Its
-commands, defaults and ownership rules do not govern current reviews. Use
-AUDITS.md and AUDIT-RECORD.md; a future CI implementation must follow those
-contracts rather than revive this interface. `sdlc-harness` is no longer built
-or installed, and the installer retires its owned `sdlc-audit` link. Current
-independent reviews use the selected agent harness in a fresh headless process
-under [AUDITS.md](src/AUDITS.md#calling-an-independent-reviewer).
-
-The retired audit harness sent a defined evidence package to an independent reviewer,
-recorded its verdict against that revision, and managed bounded retries and
-recovery. It also performed local readiness checks before spending a review
-round. An audit verdict is evidence for human judgement, not human approval.
-The [audit harness guide](src/HARNESS.md) covers commands and diagnostics,
-including per-turn, overall, response-start and response-idle deadlines.
-Audit defaults are `10m`, `15m`, `3m` and `2m` respectively; duration strings
-such as `90s` support personal overrides.
-The harness supplied mandatory standards as verified text to every provider:
-each profile received its review criteria and applicable technologies, selected
-from project declarations and evidence. Optional references contained only review
-standards; MAIN and delivery/transport instructions were excluded. Spike review
-added no workflow, gate or product-documentation requirements. Native file tools were
-disabled; unchanged standards were supplied once per retained context.
-For a project without SDLC initialization, `sdlc-audit --input FILE` instead
-reviewed the supplied original project files against the installed coding and
-documentation standards. It warned that the review was standalone and did not
-create SDLC process records. Every audit was anchored to the project from which
-the command was invoked and received a bounded file inventory so omitted
-project paths were visible, though their contents still required review.
-
 ## Find the detail
 
 | Need | Read |
@@ -244,17 +211,7 @@ responsibilities. Earlier rules remain in their canonical owners and Git history
 - Version 11 (2026-10-24): Separate independent and self-audit routes, with shared
   criteria and retained-context reuse.
 
-Version 10 records the suspended automatic auditor, internal workflow reviews
-and optional manually invoked fresh-session audits through the review skills.
 
-- Version 9 (2026-10-11): Document audit execution deadlines and Hermes runtime
-  requirements.
-
-- Version 7 (2026-10-10): Listed the hands-off spike route.
-- Version 6 (2026-10-06): Document invocation-project anchoring and audit
-  file inventory.
-- Version 5 (2026-10-06): Introduced standalone code and documentation
-  standards review through `sdlc-audit`.
 - Version 4 (2026-10-05): Linked the current configuration, installation, and
   repository-layout reference instead of the archived README.
 - Version 3 (2026-10-04): Documented interactive provider-home selection and

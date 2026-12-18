@@ -1,7 +1,7 @@
 ---
 title: Paired Development
-version: 5
-last-updated: 2026-10-29
+version: 6
+last-updated: 2026-12-18
 ---
 
 # Paired Development
@@ -106,8 +106,8 @@ definition review with `definition-audit` internally under
 `/opt/sdlc/docs/AUDITS.md`, using paired scope. This reviews requirements, design, and test
 definitions against the authorized outcome; it is not fictional advance
 approval. Correct documentary errors, but refer proposed behaviour or design
-changes to the operator for normal delivery. Do not invoke the retired audit
-harness or reopen implementation merely to pursue optional improvements.
+changes to the operator for normal delivery. Do not reopen implementation
+merely to pursue optional improvements.
 
 At closure, present one consolidated handback containing:
 

@@ -7,8 +7,9 @@ Use only for a workflow-required or explicitly requested self-audit. Review in
 the author's current context; do not delegate or select an independent role.
 Read /opt/sdlc/docs/SELF-AUDIT.md and REVIEW.md's test-code criteria, with
 READING's retained-context reuse. Inspect original candidate evidence rather
-than only the authoring summary. This skill never loads the independent-auditor
-entry point or launches the retired audit harness.
+than only the authoring summary. Apply REVIEW.md's design and technology
+checks to the written tests, helpers and actual commands.
+Record evidence for applicable constraints and permissions even on PASS.
 
 Select the mode explicitly:
 

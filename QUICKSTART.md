@@ -1,7 +1,7 @@
 ---
 title: SDLC v3 Quickstart
-version: 9
-last-updated: 2026-11-11
+version: 10
+last-updated: 2026-12-18
 ---
 
 # SDLC v3 Quickstart
@@ -71,9 +71,9 @@ or record an explicit override in `.sdlc/project.yaml`.
 
 ### Recommended driver and auditor setup
 
-- Use one coding agent to **drive definition and delivery**, and a separate
-  agent context to **audit**. Prefer a different model or provider for a second
-  perspective; a different harness alone does not guarantee independence.
+- Workflow gates use self-audit. For an explicitly requested independent
+  review, choose a fresh context. A different model or provider can offer
+  another perspective.
 - Choose an **auditor capable of evaluating the author's work**, especially on
   complex requirements and architecture. Do not choose it on low price alone:
   repeated misunderstandings and review loops can erase the saving.
@@ -81,8 +81,7 @@ or record an explicit override in `.sdlc/project.yaml`.
   and `delivery.build`, the test-code driver through `delivery.test_code`,
   and the auditor through `delivery.audit` in the
   [configuration](docs/CONFIGURATION.md#configuration).
-  Model capability matters more than harness branding, but the selected
-  **harness must support the model, authentication and session resumption**.
+  Check the selected harness supports the model and authentication method.
 - **Hermes offers multiple provider routes**, but is not exempt from model
   availability or billing constraints. Its direct Anthropic route supports a
   metered API key; current documentation also describes Claude Max OAuth with
@@ -130,7 +129,7 @@ Org-native metadata syntax. Existing Markdown documents may adopt frontmatter
 when they are next updated.
 
 An SDLC v2 project with archived Spec Kit specifications starts one additional
-headless context through the configured audit harness and model. It classifies those
+headless context using the agent and model selected by `delivery.audit`. It classifies those
 specifications in one bounded read-only pass. The initializer removes their
 obsolete top-level Status fields and renders their lifecycle into
 `docs/work.org`. Projects without archived specifications skip this second
@@ -209,11 +208,11 @@ Invoke:
 $define-change
 ```
 
-Review the generated `spec.org` in the browser. It must be sufficient for a new
-agent with no drafting-conversation context. The same skill runs the combined
-specification, design, and test-definition gate locally, then in one retained
-context through the configured audit harness. Sign off only after `audits.yaml` records the resulting
-PASS and `docs/work.org` places the item in `REVIEW`.
+Review the generated `spec.org`. A builder must be able to work from its
+requirements, traced test definitions and detailed design without the drafting
+conversation. The author reviews them together in the current session.
+Sign off only after `audits.yaml` records PASS and `docs/work.org` places the
+item in `REVIEW`.
 
 ## 5. Deliver the signed-off change
 
@@ -223,26 +222,15 @@ Invoke:
 $deliver-change
 ```
 
-Delivery requires an `ACTIVE` work item whose specification records a current
-operator sign-off and whose `internal-review.md` records current definition
-internal PASS. A still-current historical external PASS remains valid evidence;
-no new external audit is required while the harness is suspended.
-It does not rerun definition audits. The sequence is written tests, observed RED,
-test-code review, implementation, AT/RT/OT GREEN, documentation update, then delivery-code
-review. UTs may remain AMBER for operator participation and closure.
+Delivery requires an `ACTIVE` item, current operator sign-off and a current
+definition PASS in `audits.yaml`. For specified automated tests, write and
+execute them and pass test-code review before implementing the change.
+Update documentation and obtain AT/RT/OT GREEN where applicable before
+delivery-code review. UTs may remain AMBER pending operator participation.
 
-The former automatic-command procedure is suspended. Its session selection,
-recovery, verdict allowance and operator-only reset contract remain documented
-in the harness guide for explicitly authorized future use; delivery does not
-invoke that route or diagnose the auditor.
-
-Workflow reviews load `definition-audit`, `test-code-audit` or `code-audit`
-internally in the current session under [AUDITS.md](src/AUDITS.md). The automatic
-audit harness is suspended and under review. Those skills perform self-audit
-only. An explicitly requested independent review uses
-[INDEPENDENT-AUDITOR.md](src/INDEPENDENT-AUDITOR.md) in a manual fresh session or
-an authorized native isolated sub-agent, without inherited author conversation.
-It does not use a self-audit skill or re-enable the external audit harness.
+[Workflow reviews](src/AUDITS.md) run in the current session. Each
+[independent review](src/AUDITS.md#calling-an-independent-reviewer)
+requires a separate operator request and a fresh, isolated context.
 
 ## 6. Use a variant only when selected
 

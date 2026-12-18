@@ -227,10 +227,10 @@ fields:
   - key: SDLC_AUDIT_HARNESS
     path: delivery.audit.harness
     flag: audit-harness
-    help: External audit harness
+    help: Agent harness for independent review
     type: choice
     choices: *supported_harnesses
-    prompt: "Select external audit harness:"
+    prompt: "Select agent harness for independent review:"
     default: codex
     allow_global: true
     migration_aliases: [SDLC_AGENT_HARNESS]

@@ -1,7 +1,7 @@
 ---
 title: Self-Audit in the Current Context
-version: 3
-last-updated: 2026-10-29
+version: 4
+last-updated: 2026-12-18
 ---
 
 # Self-audit
@@ -11,10 +11,6 @@ review in the author's existing context. Do not enter the independent-auditor
 role, create another context or claim independence. Read `READING.md`,
 `REVIEW.md` and the requested review skill's criteria, reusing retained standards.
 This entry point does not load MAIN or activate SDLC in a non-SDLC project.
-
-The old external audit harness is retired. Review internally without probing or
-attempting to recover it. Independent external review is a separate explicitly
-authorized fresh-context route, not a fallback invocation of the old harness.
 
 Perform a deliberate review of the complete candidate after authoring, not a
 summary of work performed. Remediate all valid findings within existing authority,

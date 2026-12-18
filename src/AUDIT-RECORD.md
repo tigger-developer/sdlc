@@ -1,7 +1,7 @@
 ---
 title: Canonical Audit Record
-version: 3
-last-updated: 2026-11-14
+version: 4
+last-updated: 2026-12-18
 ---
 
 # Canonical audit record
@@ -12,9 +12,7 @@ Write and publish it on the project's recorded primary branch, even when the
 reviewed implementation candidate is on a feature branch. Identify that
 candidate precisely; a feature branch's copied `audits.yaml` is not a second
 record or the source for a later merge over primary.
-It is owned by the review process, not by a particular harness. The old external
-audit harness is retired. A future CI harness may implement this contract;
-its existence is not a prerequisite for recording or accepting a review.
+The review process owns this record across providers and execution modes.
 
 The authorized self-reviewing agent records its own assessment. An independent
 reviewer remains findings-only and returns its result; the authorized caller

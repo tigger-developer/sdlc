@@ -362,7 +362,7 @@ printf '{"type":"thread.started","thread_id":"standalone-fixture"}\n'
 	oldInventory := inventoryProject
 	inventoryProject = auditProjectInventory
 	t.Cleanup(func() { inventoryProject = oldInventory })
-	args := []string{"--project", project, "--input", "go.mod", "--audit-prompts", filepath.Join(project, "src", "prompts", "audits.yaml"), "--global-config", filepath.Join(project, "absent-global.yaml"), "--harness", "codex", "--model", "fixture"}
+	args := []string{"--project", project, "--input", "go.mod", "--audit-prompts", filepath.Join(project, "docs", "archive", "audits.yaml"), "--global-config", filepath.Join(project, "absent-global.yaml"), "--harness", "codex", "--model", "fixture"}
 	var output, diagnostics bytes.Buffer
 	if err := runFixture(args, strings.NewReader("Review the supplied project files."), &output, &diagnostics); err != nil {
 		t.Fatalf("standalone audit failed: %v\n%s", err, diagnostics.String())

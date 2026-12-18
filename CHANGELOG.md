@@ -6,6 +6,16 @@ last-updated: 2026-12-16
 
 # Changelog
 
+## v4.0.39 - 2026-12-18
+
+- Require evidence of design decisions, technology restrictions and necessary
+  approvals at review, including development and test tooling. Advance the
+  specification template to schema 14.
+- Load independent review launch instructions only for the caller of an
+  explicitly requested review. Clarify reuse across entry points. Archive obsolete
+  automatic audit guides and keep their prompts out of installed instructions.
+  Align the Quickstart with current review and evidence ownership.
+
 ## v4.0.38 - 2026-12-16
 
 - Add a manually invoked, read-only project architecture audit skill for

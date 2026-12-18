@@ -6,8 +6,8 @@ plugins. They supplement `/opt/sdlc/docs/CODING.md`.
 
 Also select:
 
-- `/opt/sdlc/docs/technologies/NODE.md` when Node.js is the runtime or an
-  npm-managed dependency can affect the built artefact; and
+- `/opt/sdlc/docs/technologies/NODE.md` for Node.js or npm use, including
+  proposed or existing test, development and CI tooling.
 - `/opt/sdlc/docs/technologies/WEB.md` for browser-facing HTML, CSS, DOM, or
   accessibility behaviour.
 

@@ -1,7 +1,7 @@
 ---
 title: Instruction Loading and Shared Safeguards
-version: 4
-last-updated: 2026-10-25
+version: 5
+last-updated: 2026-12-18
 ---
 
 # Instruction loading
@@ -10,9 +10,12 @@ The installed public root is exactly `/opt/sdlc/docs`. Read required documents
 in full before applying them. Full text already supplied and read in the
 current context satisfies this requirement. Reuse unchanged, retained contents;
 read again only when changed, missing or lost from context. A path, summary,
-hash or claim of loading is not comprehension. Do not restart a reading chain
-when another skill names the same document. An explicit final-evidence reread
-or harness-specific compaction requirement still applies.
+hash or claim of loading is not comprehension. Resolve repeated references
+from the operator, project, skills and other standards to the same installed
+path once per context. On a phase change or after compaction, check what the
+active task still requires. Recover any missing text, including truncated
+sections. Honour explicit reread instructions for the documents they name.
+Rereading an entry point does not itself require rereading its references.
 
 Use the deployed version, not source from an instruction-maintainer checkout.
 If a required document is absent or unreadable, report its exact path and stop
@@ -28,9 +31,9 @@ mutation or activate a delivery workflow.
 - A question is not an instruction. Answer it without modifying files or
   starting a delivery workflow.
 - Your scope is the original invocation project. Do not diagnose, design for,
-  or change other projects, including infrastructure providers, consumed APIs,
-  the SDLC or its audit harness, unless the operator explicitly places them in
-  scope. Consult relevant external contracts and authorities for this project's
+  or change other projects, including infrastructure providers, consumed APIs
+  or the SDLC, unless the operator explicitly places them in scope.
+  Consult relevant external contracts and authorities for this project's
   work; reading them does not expand your remit. Report external blockers
   rather than taking over the other project.
 - Never write outside cwd except within the operating system temporary

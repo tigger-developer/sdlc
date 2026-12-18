@@ -1,7 +1,7 @@
 ---
 title: Lean Software Delivery Standards
-version: 11
-last-updated: 2026-12-04
+version: 12
+last-updated: 2026-12-18
 ---
 
 # Lean Software Delivery Standards
@@ -25,15 +25,12 @@ For an already-v3 project this renames `specs` to `tickets` and replaces
 `specs/` references in all tracked `.org`, `.md` and `.yaml` files. Do not migrate by ad hoc agent edits.
 This check applies to consuming SDLC projects, not instruction source maintainers.
 
-## Standing audit mode: internal only
+## Review routing
 
-The old external audit harness is retired. `AUDITS.md` owns delivery review
-orchestration and routes current-session review through `SELF-AUDIT.md` and the
-three review skills. The three review skills never launch another reviewer. An
-independent review requires a separate, explicit operator request for that audit
-and follows AUDITS' caller contract and INDEPENDENT-AUDITOR.
-The retired external harness is not invoked. Review prerequisites
-never replace human approval, readiness, tests, scope, holds or closure.
+Workflow reviews use the three self-audit skills in the current session.
+`AUDITS.md` governs the gates and any separately requested independent review.
+Each independent review requires an explicit operator request. All human
+approval, readiness, test, scope, hold and closure requirements still apply.
 
 This repository is a standalone standards and delivery framework for coding
 agents. The project and human operator retain authority. SDLC v3 supports Codex,
@@ -69,7 +66,10 @@ They apply in full to this route as well as to advice and review.
 
 ## Progressive loading
 
-Read this file first, then only the standards relevant to the work.
+Use READING's retained-text rule across all entry points. Select standards
+for the active task, including proposed or observed development, build, test
+and CI tools even when absent from the profile. A reference to a later stage
+does not by itself select that stage's procedures.
 For feature definition, delivery, paired or emergency work also read DELIVERY.md; it
 owns the execution, record and closure duties moved out of shared standards.
 
@@ -101,7 +101,7 @@ Do not supply this document or the full library as an auditor preamble.
 | Swift | `/opt/sdlc/docs/technologies/SWIFT.md` |
 | Web interfaces or sites | `/opt/sdlc/docs/technologies/WEB.md` |
 | Hugo sites | `/opt/sdlc/docs/technologies/HUGO.md` and `WEB.md` |
-| Node.js or npm applications | `/opt/sdlc/docs/technologies/NODE.md` |
+| Node.js or npm, including test and development tools | `/opt/sdlc/docs/technologies/NODE.md` and `JAVASCRIPT.md` |
 
 The tracked project profile is `.sdlc/project.yaml`. It names project facts,
 standards, authorities, and explicit local overrides. Global non-secret
@@ -211,12 +211,5 @@ responsibilities. Earlier rules remain in their canonical owners and Git history
 
 Version 5 redirects independent auditors before workflow loading, standardizes
 reading reuse and delegates audit/mode details to their canonical owners.
-
-Version 1 records the document metadata and strengthens mandatory standards
-reading for harness audits. Earlier revisions remain in Git history.
-
-Version 2 adds standing internal review after external-auditor execution failure.
-
-Version 3 makes internal review the standing route without an external attempt.
 
 Version 4 includes ATs in automated-test readiness and the test-code admission rule.

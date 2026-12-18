@@ -1,5 +1,5 @@
 #+TITLE: WNNN - [Concise change-specific title]
-#+SCHEMA: 13
+#+SCHEMA: 14
 #+SUBTITLE: Unified change specification
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
@@ -71,7 +71,7 @@ The work item's TODO keyword in =docs/work.org= is its sole lifecycle state.
 The authorized reviewer or caller records results under AUDIT-RECORD.md;
 independent auditors return findings for the caller to record. Do not create
 parallel =internal-review.md= or other review ledgers. Link legacy records as
-history. Follow AUDITS.md for gate acceptance; no audit harness is required.
+history. Follow AUDITS.md for gate acceptance.
 Do not copy audit findings, verdicts or session state into this specification.
 Follow annotation review in =ISSUES.md=: preserve resolved feedback and its
 disposition in =feedback.yaml= before removing its annotation. Unresolved feedback
@@ -357,9 +357,10 @@ and implement without reconstructing the definition conversation. Complete
 the design before the first definition audit; an outline or deferred design
 decision cannot pass. Apply the SDLC ARCHITECTURE.md principles alongside the
 operator's direction, project architecture, selected standards and external contracts.
-Resolve significant design decisions here; do not leave them for delivery to
-invent. Do not expand the design into a task list or duplicate stable
-architecture documents.
+Trace each material outcome through the chosen mechanism, including failure
+paths and state changes. Identify test and build tooling, relevant technology
+constraints and any required approval references. Link stable decisions.
+Leave only routine coding choices open. Keep task lists out of the design.
 Keep each precise interface/configuration contract in one addressable subsection;
 prefer an after-state example or contract table to repeated prose. Use only the
 subordinate sections needed for this change. Keep security impact even when the

@@ -1,7 +1,7 @@
 ---
 title: Instruction Routing and Rule Preservation
-version: 2
-last-updated: 2026-10-24
+version: 3
+last-updated: 2026-12-18
 ---
 
 # Instruction routing and rule preservation
@@ -43,31 +43,19 @@ Existing document histories and Git history remain available.
 | Annotation blocking, findings as a batch, challenges and scope disputes | REVIEW and AUDITS; no silent waiver or reviewer shopping |
 | Internal evidence, remediation, continuation and configured round limit | SELF-AUDIT; no harness-state mutation or independence claim |
 | Manual fresh review and human approval | INDEPENDENT-AUDITOR/AUDITS; manual results separately labelled, approval remains human-owned |
-| External findings, budgets, recovery, reset, cache and session ownership | Preserved former AUDITS body in EXTERNAL-AUDIT plus HARNESS; suspended and excluded from normal review loading |
 | Hands-off mode transitions, reversible assumptions, stopping and final reread | deliver-change's shared continuation section, referenced by spike |
 | Native goal controls and harness-specific limits | Existing native-goal reference; no child delivery session or budget replenishment |
 | Documentation metadata applicability and fields | DOCUMENTATION and MARKDOWN respectively |
 | Public operation without private canaries | MAIN/INDEPENDENT-AUDITOR provide standalone canaries; no private personality dependency |
 
-The former AUDITS version-12 body, including its document history, was compared
-verbatim with EXTERNAL-AUDIT. Its historical routing is explicitly superseded,
-not silently retained as active policy. Other consolidated rules are traceable
-through the table above and each changed file's diff.
+## Selecting standards
 
-## Evidence transport
-
-Managed, standalone and spike packages now share applicable technology and
-format selection. Evidence supplements project declarations; NODE requires
-JAVASCRIPT and HUGO requires WEB. Optional references remain review-only. MAIN,
-AUDITS, SELF-AUDIT, EXTERNAL-AUDIT, HARNESS and delivery workflows are excluded.
-Required missing standards still fail closed. Duplicate evidence paths are not
-introduced when an input already names the project profile.
-
-Standards contract version 3 replaces retained version-1 and version-2 contexts before a new
-provider turn, preserving history and budgets. Unchanged standards are still
-sent once per retained current context; changed contents are supplied again.
-The automatic harness remains suspended. These changes align its future evidence
-selection with the routing contract; they do not certify or repair live providers.
+READING governs reuse across entry points. A repeated routing instruction
+selects the same document. Recover any missing or changed text, and apply
+explicit reread requirements to their named documents. Load the standards
+for the active phase and technologies in the project profile and evidence,
+including development and test tooling. NODE requires JAVASCRIPT and HUGO
+requires WEB. Independent reviewers use REVIEW's narrow selection.
 
 ## Verification and limits
 
@@ -100,7 +88,7 @@ size is therefore not a claim about loaded context or response speed.
 The three review skills now select only self-audit. INDEPENDENT-AUDITOR is the
 complete independent operating entry for manual sessions and explicitly requested
 isolated native sub-agents. The caller, not the reviewer, owns launch limits,
-remediation and acceptance. The external harness remains suspended.
+remediation and acceptance.
 
 Seven delivery blocks moved from GIT, DOCUMENTATION, TESTING and ISSUES into
 DELIVERY: phase synchronization, document closure, test review sequence,
@@ -112,9 +100,7 @@ route back to MAIN, AUDITS, SELF-AUDIT, DELIVERY, ADVICE, PAIRING or EMERGENCY.
 
 Engineering actions described by a standard remain criteria for the candidate,
 not execution authority for the reviewer. Compatibility entries AUDIT,
-STANDALONE-AUDIT and SPIKE-AUDIT remain as redirects and are excluded from the
-harness reference inventory. Template schema 9 records current internal and
-independent evidence without requiring a new harness verdict.
+STANDALONE-AUDIT and SPIKE-AUDIT remain as redirects.
 
 The verification section above records the earlier v3.8.10 run. The follow-up
 assessment reports the v3.8.11 checks separately; no previous result is promoted

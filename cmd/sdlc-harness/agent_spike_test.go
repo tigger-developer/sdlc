@@ -34,7 +34,7 @@ printf '{"type":"thread.started","thread_id":"spike-fixture"}\n'
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 	// TestMain reports an SDLC profile for every project; the spike must still
 	// select the standalone review without requiring gate or record options.
-	args := []string{"--agent-spike", "--project", project, "--input", "go.mod", "--audit-prompts", filepath.Join(project, "src", "prompts", "audits.yaml"), "--global-config", filepath.Join(project, "absent-global.yaml"), "--harness", "codex", "--model", "fixture"}
+	args := []string{"--agent-spike", "--project", project, "--input", "go.mod", "--audit-prompts", filepath.Join(project, "docs", "archive", "audits.yaml"), "--global-config", filepath.Join(project, "absent-global.yaml"), "--harness", "codex", "--model", "fixture"}
 	var output, diagnostics bytes.Buffer
 	if err := runFixture(args, strings.NewReader("Workflow: hands-off spike"), &output, &diagnostics); err != nil {
 		t.Fatalf("agent spike audit failed: %v\n%s", err, diagnostics.String())

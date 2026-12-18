@@ -1,7 +1,7 @@
 ---
 title: Delivery Execution and Record Responsibilities
-version: 11
-last-updated: 2026-12-04
+version: 12
+last-updated: 2026-12-18
 ---
 
 # Delivery execution and records
@@ -91,10 +91,8 @@ decisions into the current design with links to preserved decision history.
 
 ### Phase synchronization
 
-Under `AUDITS.md`, a current recorded
-internal PASS satisfies the audit prerequisite in this section. Do not call the
-external harness to obtain a PASS before creating a delivery branch or
-synchronizing phase checkpoints. Human approval and other admission rules remain.
+A current recorded PASS under `AUDITS.md` satisfies the audit prerequisite.
+Human approval and other admission rules still apply.
 
 ### Definition and ticket authority
 
@@ -233,9 +231,8 @@ are not implementation evidence; implemented tests do not retroactively repair
 an inadequate definition. Paired/emergency review uses recorded authorized scope
 without inventing a retrospective pre-build gate. Delivery authors follow
 `AUDITS.md` for sequence and skills; independent auditors use `INDEPENDENT-AUDITOR.md` and do
-not load delivery orchestration. During automatic-harness suspension the author
-uses SELF-AUDIT, including retrospective definition review, without an external
-attempt or provider context.
+not load delivery orchestration. Authors use SELF-AUDIT for internal reviews,
+including retrospective definition review.
 
 Before writing test code, check that any external behaviour behind its expected
 results has the verified basis recorded in the approved specification. An

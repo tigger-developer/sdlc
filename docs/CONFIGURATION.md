@@ -1,7 +1,7 @@
 ---
 title: SDLC Configuration and Installation Reference
-version: 12
-last-updated: 2026-11-24
+version: 13
+last-updated: 2026-12-18
 ---
 
 # SDLC configuration and installation reference
@@ -52,9 +52,6 @@ is not installed on the global path. The installation:
 - builds `sdlc-install` locally, deploys `sdlc-init` and
   `sdlc-merge-legacy-acs` under `/opt/sdlc/bin`, and links those operator
   commands onto the global path;
-- retires an installer-owned `~/.local/bin/sdlc-audit` link; the old
-  `sdlc-harness` binary is no longer built or deployed. Independent reviews
-  use the selected agent harness headlessly under [AUDITS.md](../src/AUDITS.md#calling-an-independent-reviewer);
 - moves recognized retired command remnants to Trash rather than leaving
   executable `.sdlc-*-retired` names in command directories;
 - synchronizes the canonical standards to `/opt/sdlc/docs`;
@@ -169,20 +166,6 @@ delivery:
     provider: openai
     model: gpt-5.6-luna
     # reasoning_effort: high
-    # Legacy audit-runner transport settings below are historical; the
-    # headless agent invocation does not consume them.
-    timeout: 10m
-    total_timeout: 15m
-    response_start_timeout: 3m # A personal override can use 90s.
-    response_idle_timeout: 2m
-    max_rounds: 5
-    max_failures: 3
-    # Optional: use when an audit attempt ends without a usable verdict.
-    # fallback:
-    #   cool_off_period: 1h
-    #   harness: hermes
-    #   provider: nous
-    #   model: z-ai/glm-5.3
 infrastructure:
   owner: Example platform team
   contract: /absolute/path/to/PROJECT-INTEGRATION.md
@@ -208,9 +191,7 @@ the shared skill tree.
 An authorized independent audit follows [AUDITS.md](../src/AUDITS.md#calling-an-independent-reviewer):
 its caller resolves the effective audit tuple, maps it to the selected harness's
 headless controls or an isolated native reviewer, and records the actual
-invocation and verdict in `audits.yaml`. The former `sdlc-harness`
-is not built or installed. Its fallback and deadline settings below describe
-historical configuration only and do not launch a reviewer.
+invocation and verdict in `audits.yaml`.
 
 `delivery.test_code` selects the harness, provider and model for writing
 executable tests from the signed-off specification. Test definitions remain
@@ -218,27 +199,10 @@ part of `delivery.definition`. The test-code tuple does not split
 `deliver-change` into separate jobs; a scheduler may use it when dispatching a
 distinct test-code phase.
 
-Each of `delivery.definition`, `delivery.build` and `delivery.audit` accepts an
-optional `fallback` mapping containing `harness`, `provider` where supported, and
-`model`. Project YAML replaces the global tuple as a whole; `fallback: {}` disables
-it. Omission inherits it. Audit fallback handles attempts ending without a usable
-verdict, including usage limits, launch or authentication errors, timeout and
-malformed output. PASS, FAIL and PROVISIONAL PASS never trigger it; running
-attempts must finish or time out. Local configuration, evidence and record
-errors remain blockers. Non-audit definition and build retain
-authentication-only fallback. See the [audit harness guide](../src/HARNESS.md)
-for recovery, cooldown and diagnostics.
-
-Audit durations require units, for example `90s` or `3m`, and a minimum of
-one second. The three additional deadline keys also accept
-`SDLC_AUDIT_TOTAL_TIMEOUT`, `SDLC_AUDIT_RESPONSE_START_TIMEOUT` and
-`SDLC_AUDIT_RESPONSE_IDLE_TIMEOUT` process overrides. The earliest deadline wins;
-`total_timeout` spans provider recovery and fallback. A recoverable response
-timeout is not an instruction to intervene. See the
-[audit deadline contract](../src/HARNESS.md#audit-execution-deadlines).
-Hermes auditing additionally requires `uv` and a supported installed Hermes
-runtime; it uses existing packages offline. Development checks use the locked
-project-local Python environment through `make test-hermes` and `make lint`.
+For definition and build, the optional `fallback` mapping specifies a harness,
+provider where supported and model for authentication failure. Project YAML
+replaces the global tuple as a whole. Omission inherits it and `fallback: {}`
+disables it. Independent reviewers follow the caller's explicit selection.
 
 Goal values above match the schema defaults. Plain positive integers and
 correctly comma-grouped thousands are accepted; periods, decimals, malformed
@@ -246,8 +210,8 @@ grouping, scientific notation, signs, zero and leading zeroes are rejected befor
 numeric conversion. Project overrides use the same keys under
 `.sdlc/project.yaml`. Run
 `/opt/sdlc/bin/sdlc-init goal-config --project <project-root>` to resolve the
-effective goal limits read-only, without invoking the retired audit harness or
-initializing the project. Native goal activation is capability-dependent; see the
+effective goal limits without initializing the project. Native goal activation
+depends on harness support. See the
 [native goal instructions](../skills/deliver-change/references/native-goal.md).
 
 Document inspection defaults to `htmlpreview`. Set `HTML_PREVIEW_TOOL` to an
@@ -272,11 +236,11 @@ it.
 | `src/REVIEW.md` | Shared substantive review criteria and profiles |
 | `src/SELF-AUDIT.md` | Non-independent author review and evidence |
 | `src/AUDITS.md` | Delivery gate orchestration |
-| `src/EXTERNAL-AUDIT.md` | Preserved suspended transport procedure |
+| `src/INDEPENDENT-CALLER.md` | Independent review launch and evidence handling for the caller |
 | `src/*.md` | Requirements, testing, auditing, coding, Git, documentation, security, paired, emergency, Org, and Markdown standards |
 | `src/technologies/` | Automatically discoverable technology standards |
 | `src/templates/v3/` | Unified specification, work, audit, and validation templates |
-| `src/prompts/` | Audit gate prompts and saved prompts for bounded initializer analysis |
+| `src/prompts/` | Saved prompts for bounded initializer analysis |
 | `skills/` | Globally installed workflow skills |
 | `hooks/` | Shared command guard registered with each selected harness |
 | `cmd/` and `internal/` | Installer, initializer, validator, harness adapters, and ledger merger |
@@ -293,9 +257,6 @@ Version 4 separates independent review, author self-audit and delivery-only
 responsibilities. Earlier rules remain in their canonical owners and Git history.
 
 - Version 3 (2026-10-24): Separate delivery, independent-audit and self-audit entry points.
-
-- Version 2 (2026-10-11): Document audit deadlines, units, overrides and Hermes
-  runtime requirements.
 
 - Version 1 (2026-10-05): Moved the current installation, configuration, and
   repository-layout reference out of the archived v3.5.2 README, updated it for
